@@ -33,7 +33,7 @@ placeholders from `rules.json`; it does not rewrite them.
   `develop` or `master`, not even for a one-line or rules-only change. If you notice uncommitted
   work on either branch, create the branch first and commit there.
 - **Nothing is complete until the required checks pass.** Merge only when every check branch protection
-  requires is green: Rules and tests. Do not use an administrator bypass; if a bypass seems necessary,
+  requires is green: rules check. Do not use an administrator bypass; if a bypass seems necessary,
   ask.
 - **Mark the ticket done when the checks pass,** before the merge. Skip a ticket that is already done,
   and do not mark one done when the pull request only partly delivers it — comment why instead. If a check
@@ -225,12 +225,20 @@ rather than a release.
 
 ## Onboarding state
 
-- `required_checks` in `rules.json` is provisional. The exact names are whatever A2, D2 and H1 report,
-  and H2 requires them verbatim; this line is corrected when those workflows exist.
+- `required_checks` in `rules.json` is the exact job name in `.github/workflows/rules.yml`: `rules
+  check`. D2 and H1 add their own names to that string as their workflows land, and H2 quotes them
+  verbatim.
 - `.rules/stack.md` is hand-written: `ai-rules` v0.1.0 ships no `python-cli` profile, so `sync` records
   no profile and `check` warns about it. G1 proposes the profile upstream and I2 deletes this file.
-- The `.freebuff` inventory block points only at directories this repository has; the generated target
-  carries no skill or hook section.
+- No target declares an `inventory`, so `.freebuff/rules.md` carries the rules with no workflow
+  inventory, skill or hook section. Pointing one at a directory this repository lacks would be a
+  defect; there is nothing to point at yet, so the omission is deliberate.
+- The check runs as a step in this repository's own job, `.github/workflows/rules.yml` with job name
+  `rules check`, rather than calling `amesclar/ai-rules/.github/workflows/rules-check.yml@v0.1.0`. That
+  reusable workflow at the tag is the group's copy, but a called workflow reports under its own job
+  name (`check / rules check`), and branch protection waits for the single name recorded here.
+- A2 proved the check bites: appending a line to `AGENTS.md` on a scratch branch made
+  `python scripts/rules.py check` fail, and the edit was reverted.
 - tcx-utilities consumes the same `ai-rules` tag, so the profile proposed in G1 has a second consumer.
 
 ---
@@ -240,13 +248,13 @@ rather than a release.
 
 `develop` is the trunk and `master` is the release branch.
 
-master is the repository's default branch today, four months behind and holding the first generation
-of the tool, so a clone gets a tree that does not run. develop carries every commit since 2025-12-24 and
-the surviving module. The default branch must be moved to develop in the repository settings; no command
-in this repository can change it, so it is an owner action, and until it lands a clone still gets master.
+The default branch moved to `develop` on 2026-12-01: the API reports `default_branch` as `develop`,
+at 6c90522, so a clone lands on the maintained tree instead of the four-month-old generation that
+`master` (615cd2) still holds.
 
-If the owner prefers a single branch, fast-forward master to develop's tip and drop develop instead. Do
-not leave both as they stand: that is the defect, not a choice.
+If the owner prefers a single branch, fast-forward `master` to `develop`'s tip and drop `develop`
+instead. Do not leave both as they stand: that is the defect, not a choice, and nothing in the
+repository presents `master` as the current tree.
 
-Reason: the epic keeps one entry point on the trunk, and every gate, pin and doc in this onboarding is
-written against the surviving module, which only develop has.
+Reason: the epic keeps one entry point on the trunk, and every gate, pin and doc in this onboarding
+is written against the surviving module, which only `develop` has.
