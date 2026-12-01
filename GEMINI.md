@@ -240,6 +240,18 @@ rather than a release.
 - A2 proved the check bites: appending a line to `AGENTS.md` on a scratch branch made
   `python scripts/rules.py check` fail, and the edit was reverted.
 - tcx-utilities consumes the same `ai-rules` tag, so the profile proposed in G1 has a second consumer.
+- B2 retired the first generation on the trunk. `rt-data-validation.py`, `validateTestRun.py`,
+  `run-validation.sh` and the tracked `validateTestRun.pyc` live only on `master`, the released first
+  generation, and are not carried over; bytecode is not source, so none of it lands on the trunk.
+- `serial_junit_wrapper.py` does not stay. The surviving tool reads a log pair whose TEST lines carry
+  `<testcase>` fragments and writes the CSV and the PNG, so there is no pyserial capture path; it is
+  not carried over, and its dependency stays out of the pins (C1).
+- The XML expectation format and the six `test_data/*.xml` fixtures are not carried over either. The
+  trunk's fixtures are the two log pairs in `tests/data/`: `sut_sample.log` with
+  `test_driver_sample.log`, and `SUT-cycle-sample.log` with `TEST-cycle-sample.log`.
+- `references.md` and `.gitignore` no longer name `test_data`: the examples point at those fixtures,
+  and the ignore list covers the generated CSV, PNG, bytecode and `logs`, not a directory the tree
+  does not have.
 
 ---
 <!-- from .rules/local/trunk.md -->
