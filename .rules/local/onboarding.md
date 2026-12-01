@@ -27,3 +27,8 @@
 - `references.md` and `.gitignore` no longer name `test_data`: the examples point at those fixtures,
   and the ignore list covers the generated CSV, PNG, bytecode and `logs`, not a directory the tree
   does not have.
+- `validate_all.sh` no longer loops with GNU-only `grep -oP` and no longer claims a `.failures.txt`
+  that nothing writes: it forwards a directory (its first argument, `logs` by default) to the tool's own
+  `--dir` pairing. Verified here: a directory whose pair is `TEST-<timestamp>.log` with
+  `SUT-<timestamp>.log` prints that pair's report and exits 0; with no pairs the tool prints its own
+  message and exits 1.
