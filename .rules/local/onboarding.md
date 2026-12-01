@@ -27,3 +27,15 @@
 - `references.md` and `.gitignore` no longer name `test_data`: the examples point at those fixtures,
   and the ignore list covers the generated CSV, PNG, bytecode and `logs`, not a directory the tree
   does not have.
+- B3 gave the trunk its `Dockerfile`: `python:3.11-slim`, the pinned install, a non-root `cfa` user and
+  an entry point that runs the sample pair. The image build is not verified here: the Docker socket
+  denies access, so no build or run was made, and the container check stays open.
+- `validate_all.sh` no longer loops with GNU-only `grep -oP` and no longer claims a `.failures.txt` that
+  nothing writes: it forwards a directory (its first argument, `logs` by default) to the tool's own
+  `--dir` pairing. Verified here: a directory whose pair is `TEST-<timestamp>.log` with
+  `SUT-<timestamp>.log` prints that pair's report and exits 0; with no pairs the tool prints its own
+  message and exits 1.
+- Neither tracked pair yields drift records (the SUT lines carry buzzer events, the TEST lines none), so
+  the sample run prints the PASS report without writing `drift_results.csv` or `drift_analysis.png`;
+  the container acceptance needs an environment with Docker and a pair that yields drift records.
+- `walkthrough.md` describes neither entry point, so nothing in it contradicts them.
