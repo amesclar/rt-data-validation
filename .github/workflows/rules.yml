@@ -1,0 +1,23 @@
+# The rules check (SCRUM-462). The copy is this group's own: `check` compares the vendored core
+# against `rules.json` and the pinned tag, so a hand edit to a generated target fails here.
+name: Rules
+
+on:
+  pull_request:
+    branches: [develop, master]
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: rules check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          # The generator is stdlib-only and has no Python floor above 3.9.
+          python-version: "3.12"
+      - name: Check the vendored rules against their sources
+        run: python scripts/rules.py check
