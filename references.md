@@ -52,9 +52,9 @@ pip install --no-cache-dir -r requirements-dev.txt      # runtime plus the toolc
 ### Regenerate the Pinned Files
 
 ```bash
-pip install pip-tools
-pip-compile --quiet --no-emit-index-url --no-emit-trusted-host requirements.in
-pip-compile --quiet --no-emit-index-url --no-emit-trusted-host requirements-dev.in
+pip install -r requirements-dev.txt
+pip-compile --quiet --upgrade --no-header --no-emit-index-url --no-emit-trusted-host --no-strip-extras requirements.in
+pip-compile --quiet --upgrade --no-header --no-emit-index-url --no-emit-trusted-host --no-strip-extras requirements-dev.in
 pytest tests/test_pins.py
 ```
 
