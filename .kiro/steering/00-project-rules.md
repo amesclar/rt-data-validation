@@ -358,6 +358,13 @@ rather than a release.
   admin role can still merge without a second reviewer, while a non-admin push and a failing check
   are rejected. Read back from the branch-protection API after applying it.
 
+- SCRUM-473 writes the front page. `README.md` says what the tool validates, names both log
+  formats, installs from `requirements.txt`, shows `--dir logs` and the sample-pair command with
+  `--test`/`--sut`, and lists the CSV and PNG, the 250 ms tolerance, the test command and the links
+  to `docs/`, `walkthrough.md`, `CONTRIBUTING.md` and `LICENSE`. It names no Dockerfile and no
+  `serial_junit_wrapper.py`, because B2 and B4 removed them, and it warns that the sample excerpt is
+  truncated. `docs/index.md` now links the front page.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
