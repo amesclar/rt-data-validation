@@ -320,6 +320,13 @@ rather than a release.
   verified locally only. The `tests check` name the ticket proposed is not added: D1 put the suite
   under `tests/`, and the single required check already installs `requirements-dev.txt`.
 
+- SCRUM-469 makes `VERSION` the single source. It holds `0.1.0`, the tool reads it at import
+  into `VERSION`, and the report header and every CSV row print that value. No code restates the
+  number: releasing edits `VERSION` and nothing else.
+  `test_version_file_is_the_single_source` fails when `VERSION` and the module disagree, and the CSV
+  test checks the header's `version` column. The CSV contract is now
+  `run,version,iteration,label,sec,drift_ms`.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
