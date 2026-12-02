@@ -306,6 +306,12 @@ rather than a release.
   and raised `StatisticsError`, so a one-buzzer pair crashed after validation; it now prints `n/a`
   for the deviation when there is one sample.
 
+- SCRUM-463 proves the plotting path headless. `matplotlib.use("Agg")` runs before `pyplot` is
+  imported, and `test_generate_plot_is_headless_and_writes_a_real_png` clears `MPLBACKEND`, calls
+  `generate_plot` on a hand-built record list in a temporary directory, asserts the selected backend
+  is `agg`, and opens the written `drift_analysis.png` with pillow to check it is neither empty nor
+  1x1. The matplotlib pin already carries Agg, so no dependency changed.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,

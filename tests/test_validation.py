@@ -10,11 +10,14 @@ arithmetic against a hand-built pair, and the CSV column contract.
 import csv
 from datetime import datetime
 
+import matplotlib
 import matplotlib.pyplot as plt
 import pytest
+from PIL import Image
 
 from rt_data_validation import (
     discover_log_pairs,
+    generate_plot,
     main,
     parse_log_line,
     print_stats,
@@ -248,6 +251,20 @@ def test_csv_column_contract(tmp_path, monkeypatch, capsys):
     assert rows and rows[0]["run"] == "custom"
     assert (tmp_path / "drift_analysis.png").stat().st_size > 0
     assert "VALIDATION REPORT: custom" in capsys.readouterr().out
+
+
+def test_generate_plot_is_headless_and_writes_a_real_png(tmp_path, monkeypatch):
+    monkeypatch.delenv("MPLBACKEND", raising=False)
+    monkeypatch.chdir(tmp_path)
+    # The module selects Agg before pyplot is imported (SCRUM-463).
+    assert matplotlib.get_backend().lower() == "agg"
+    generate_plot([{"drift_ms": 0.0}, {"drift_ms": 120.5}, {"drift_ms": -40.25}])
+    plt.close("all")
+    image = tmp_path / "drift_analysis.png"
+    assert image.stat().st_size > 0
+    with Image.open(image) as png:
+        assert png.size[0] > 1
+        assert png.size[1] > 1
 
 
 def test_discover_log_pairs(tmp_path):
