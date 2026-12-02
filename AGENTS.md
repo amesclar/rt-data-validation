@@ -1,5 +1,5 @@
 <!-- GENERATED FILE. Do not edit by hand. -->
-<!-- Source of truth: the .rules/ layers (core at https://github.com/amesclar/ai-rules v0.1.0, stack python-cli, then group and local).
+<!-- Source of truth: the .rules/ layers (core at https://github.com/amesclar/ai-rules v0.2.2, stack python-cli, then group and local).
      Change a rule there, then run: python scripts/rules.py render -->
 
 # Project rules for AI coding tools
@@ -84,11 +84,13 @@ The policy here is stack-blind. Which command runs is the stack profile's busine
 - **Fix findings; do not hide them.** Never make a check pass by disabling it, lowering a coverage
   threshold or adding a blanket suppression. A suppression needs a one-line reason next to it, in the
   code or the config.
-- **Coverage thresholds ratchet up.** Each gate sits at the measured baseline rounded down, so it fails
-  on a drop instead of tolerating one: `80` for the backend gate and
-  `85` for the frontend gate. Raise a threshold with the release in which the baseline
-  rises above it; lower one only with a linked ticket that states why, and record the new numbers in
-  that release's notes.
+- **Coverage thresholds ratchet up.** Each coverage gate a profile declares in its `coverage-gates`
+  line sits at that gate's measured baseline rounded down, so it fails on a drop instead of tolerating
+  one. The threshold is that gate's own parameter in `rules.json` — `backend_coverage` for a declared
+  backend gate, `frontend_coverage` for a declared frontend gate — and a copy sets only the gates it
+  has: no frontend gate, no `frontend_coverage`, and no sentence here claiming one. Raise a threshold
+  with the release in which the baseline rises above it; lower one only with a linked ticket that
+  states why, and record the new numbers in that release's notes.
 - **One source, generated files.** A value that appears in more than one file is generated from one
   source, and a test fails when a generated file drifts. Do not edit a generated file by hand; change the
   source and regenerate.
@@ -186,39 +188,79 @@ CI gates the release, the review produces tickets.
 <!-- from .rules/stack.md (python-cli) -->
 
 <!-- profile: python-cli -->
-# Stack profile: Python command-line tool with runtime dependencies
+<!-- coverage-gates: backend -->
+# Stack profile: Python command-line tool
 
-Supplies the commands the stack-blind rules leave to "your gates", for one Python tool that reads
-recorded logs, writes a CSV and a PNG, and pins the runtime dependencies a run needs.
+Supplies the commands the stack-blind rules leave to "your gates", for a Python command-line tool
+with no service and no container image. Two layouts are supported, and a copy is one of them.
+
+- **Packaged**: one distribution declared by `pyproject.toml`, installed as a console script.
+- **Single module**: one script at the repository root, run as `python3 <module>.py`, with
+  `requirements.in` compiled to `requirements.txt` for the runtime and a dev requirements pair for
+  the toolchain. There is no wheel and no console script to install.
 
 ## Gates
 
-```bash
-ruff check . && ruff format --check .    # lint and formatting
-pytest --cov                             # tests, threshold in .coveragerc
-pip-audit -r requirements-dev.txt        # toolchain audit, when the pins change
-python scripts/rules.py check            # this copy's rules are current
-```
+Both layouts run the same lint and test commands. Run `ruff check .` and then
+`ruff format --check .` for lint, security and formatting; run `pytest --cov` for the tests, whose
+threshold lives in `.coveragerc`.
 
-`docker build .` proves the container runs the tool on a sample pair; run it before a release rather
-than on every change. Run the plot headless in a test, so a broken plotting path fails the gate
-rather than a release.
+The build gate is where they differ.
+
+- Packaged: the wheel builds and installs, so the gate is a build followed by an install into a fresh
+  virtual environment and one run of the installed command.
+- Single module: there is no artifact to install, so the gate is the module run on a checked-in
+  fixture pair, for example `python3 <module>.py --dir tests/data`.
+
+When the tool has dependencies at all, add `pip-audit`: over the installed environment for the
+packaged layout, or against the compiled dev pins for the single-module layout. Run every command
+CI runs before you push.
+
+The Python suite is this profile's backend gate; its threshold is `backend_coverage` in `rules.json`.
+
+## Packaging
+
+- **Packaged**: `pyproject.toml` is the single source of the package: metadata, the build backend, and
+  a `[project.scripts]` entry for every command the tool installs.
+- **Packaged**: a console script is declared in `[project.scripts]`, never as a loose file in
+  `scripts/`; the module it names has a `main()` that returns an exit code.
+- **Packaged**: `setuptools.build_meta` with `[tool.setuptools.packages.find]` keeps the import package
+  and the distribution name apart, so a build ships exactly the package the tests import.
+- **Single module**: the script stays at the root and takes its inputs as arguments. It needs no
+  `pyproject.toml`, and adding one only to satisfy this profile is not a gate.
+- **Single module**: `requirements.in` holds the direct runtime pins and `requirements.txt` is their
+  compiled lockfile; `requirements-dev.in` and `requirements-dev.txt` do the same for `pytest`, `ruff`,
+  `pip-tools` and `pytest-cov`. A hand edit to a compiled file is drift, and a test that recompiles the
+  pair is how that stays true.
+- Installing the built wheel into a fresh virtual environment and running the command is the packaged
+  build gate: a tool with no image is proved by the artifact a user actually installs. The
+  single-module gate is the module run on a fixture pair.
 
 ## Tests
 
-- `pytest` over `tests/`, one test module per source module.
-- Every test builds its own log pair as text in a temporary directory. No test reads the author's
-  recorded logs, and none needs a display: matplotlib selects Agg before pyplot is imported.
-- The 250 ms duration tolerance is asserted at the boundary and just past it, and a malformed line is
-  a test rather than an assumption.
+- `pytest`, tests in `tests/`, mirroring the import package or the module under test.
+- The coverage threshold lives in `.coveragerc` as `[report] fail_under`, so `pytest --cov` enforces it
+  with no flag anyone can drop from a command line.
+- Every console script gets a test that runs `main()` against a fixture input and asserts the exit code
+  and the output, not only the library function behind it. A single-module tool gets the same test by
+  calling its `main()`.
+- Parsers and converters are tested with fixture files checked in beside the test, so a format change is
+  a diff and not a hand-built string.
 
 ## Dependencies
 
-- This tool has runtime dependencies, unlike a standard-library-only script: `requirements.txt` pins
-  matplotlib, numpy, pillow, python-dateutil, six and their transitives, and that file is what a run
-  needs.
-- `requirements-dev.txt` pins the toolchain on top of them; CI installs that file, not the runtime
-  pins alone.
+- Standard library first: a tool that reads, formats or converts a file format carries no dependency for
+  what the standard library already does, and one that arrives is justified in the pull request.
+- **Packaged**: runtime dependencies are declared in `pyproject.toml` with a lower bound; `pytest`,
+  `ruff` and the build tooling go under `[project.optional-dependencies]` or a dev requirements file,
+  never into the runtime set.
+- **Single module**: runtime dependencies are pinned in `requirements.in` and compiled into
+  `requirements.txt`; the toolchain goes in `requirements-dev.in` and `requirements-dev.txt`, and the
+  compiled runtime file must not carry a toolchain pin.
+- For the packaged layout, installing the project in a clean environment is the check that the declared
+  set is complete: a module imported but not declared fails there and nowhere else. For the
+  single-module layout, a clean virtual environment with the runtime pins installed and one run on a
+  fixture pair is the same check.
 
 ---
 <!-- from .rules/local/onboarding.md -->
@@ -231,8 +273,13 @@ rather than a release.
   B4 retired the container whose Python 3.11 the ticket wanted to match, so it does not add a
   version matrix either. H1 still adds its own name to that string as its workflow lands, and H2
   quotes them verbatim.
-- `.rules/stack.md` is hand-written: `ai-rules` v0.1.0 ships no `python-cli` profile, so `sync` records
-  no profile and `check` warns about it. G1 proposes the profile upstream and I2 deletes this file.
+- SCRUM-477 re-pins this copy to `ai-rules` v0.2.2. The `python-cli` profile landed upstream
+  (SCRUM-459) and names both layouts: a packaged console script and this tree's single module with
+  the compiled `requirements*.txt` pins. `python3 scripts/rules.py sync v0.2.2` vendors the profile,
+  replaces the hand-written `.rules/stack.md` with it and rewrites `.rules/upstream.json`, so `check`
+  no longer warns about a hand-written profile and `rules.json` records `ref` v0.2.2. The v0.2.2 core
+  also reaches the four gates through the same declared backend gate. The profile's packaged layout does
+  not apply here, and no frontend gate is claimed: `check` reads only the gates this profile declares.
 - No target declares an `inventory`, so `.freebuff/rules.md` carries the rules with no workflow
   inventory, skill or hook section. Pointing one at a directory this repository lacks would be a
   defect; there is nothing to point at yet, so the omission is deliberate.

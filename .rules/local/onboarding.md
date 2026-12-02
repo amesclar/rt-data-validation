@@ -6,8 +6,13 @@
   B4 retired the container whose Python 3.11 the ticket wanted to match, so it does not add a
   version matrix either. H1 still adds its own name to that string as its workflow lands, and H2
   quotes them verbatim.
-- `.rules/stack.md` is hand-written: `ai-rules` v0.1.0 ships no `python-cli` profile, so `sync` records
-  no profile and `check` warns about it. G1 proposes the profile upstream and I2 deletes this file.
+- SCRUM-477 re-pins this copy to `ai-rules` v0.2.2. The `python-cli` profile landed upstream
+  (SCRUM-459) and names both layouts: a packaged console script and this tree's single module with
+  the compiled `requirements*.txt` pins. `python3 scripts/rules.py sync v0.2.2` vendors the profile,
+  replaces the hand-written `.rules/stack.md` with it and rewrites `.rules/upstream.json`, so `check`
+  no longer warns about a hand-written profile and `rules.json` records `ref` v0.2.2. The v0.2.2 core
+  also reaches the four gates through the same declared backend gate. The profile's packaged layout does
+  not apply here, and no frontend gate is claimed: `check` reads only the gates this profile declares.
 - No target declares an `inventory`, so `.freebuff/rules.md` carries the rules with no workflow
   inventory, skill or hook section. Pointing one at a directory this repository lacks would be a
   defect; there is nothing to point at yet, so the omission is deliberate.
