@@ -25,3 +25,12 @@ jobs:
         run: python scripts/rules.py check
       - name: Check the compiled pins against their inputs
         run: pytest tests/test_pins.py
+      # D2 keeps the gates in this job rather than a second workflow: branch
+      # protection binds to the single name `rules check`, so a separate job
+      # could not gate a merge until H2 landed.
+      - name: Lint the tree
+        run: ruff check .
+      - name: Check the formatting
+        run: ruff format --check .
+      - name: Run the suite above the coverage floor
+        run: pytest --cov
