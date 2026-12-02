@@ -258,6 +258,12 @@ rather than a release.
   `SUT-<timestamp>.log` prints that pair's report and exits 0; with no pairs the tool prints its own
   message and exits 1.
 
+- B4 runs the tool in a venv, and the container stays out (SCRUM-479). `requirements.txt` re-pins
+  `numpy==2.5.5` in the same change, because `numpy==2.4.0` is yanked ("Backward compatibility
+  bug"). Verified here: a fresh venv installs `requirements.txt` without the yanked-version warning, and
+  `rt_data_validation.py --sut tests/data/sut_sample.log --test tests/data/test_driver_sample.log`
+  prints its PASS report and exits 0. SCRUM-466's acceptance records that run instead of a build.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
