@@ -55,3 +55,11 @@
   hand edit to a transitive pin fails too. The runtime transitives moved with the regeneration:
   contourpy 1.4.0, fonttools 4.69.1, kiwisolver 1.5.1, packaging 26.4, pyparsing 3.3.3, and in the
   toolchain pluggy 1.7.0, iniconfig 2.3.1, pygments 2.21.0.
+
+- SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
+  2026-09-23. Both actions in `rules check` now run their current majors,
+  `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
+  because the job checks out the triggering ref once, does not push and never sets
+  `persist-credentials`. The node24 majors need a recent runner (checkout v7 asks for v2.329.0,
+  setup-python v6's node24 move for v2.327.1), which `ubuntu-latest` on GitHub-hosted runners
+  satisfies.
