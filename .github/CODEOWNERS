@@ -1,0 +1,4 @@
+# Every change asks its owner for a review. The vendored core is the group's
+# shared copy, so a change there always comes back to the owner (SCRUM-471).
+* @amesclar
+/.rules/core/ @amesclar

@@ -1,0 +1,31 @@
+contourpy==1.4.0
+    # via matplotlib
+cycler==0.12.1
+    # via matplotlib
+fonttools==4.69.1
+    # via matplotlib
+kiwisolver==1.5.1
+    # via matplotlib
+matplotlib==3.10.8
+    # via -r requirements.in
+numpy==2.5.5
+    # via
+    #   -r requirements.in
+    #   contourpy
+    #   matplotlib
+packaging==26.4
+    # via matplotlib
+pillow==12.0.0
+    # via
+    #   -r requirements.in
+    #   matplotlib
+pyparsing==3.3.3
+    # via matplotlib
+python-dateutil==2.9.0.post0
+    # via
+    #   -r requirements.in
+    #   matplotlib
+six==1.17.0
+    # via
+    #   -r requirements.in
+    #   python-dateutil

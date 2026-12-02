@@ -1,0 +1,36 @@
+# The rules check (SCRUM-462). The copy is this group's own: `check` compares the vendored core
+# against `rules.json` and the pinned tag, so a hand edit to a generated target fails here.
+name: Rules
+
+on:
+  pull_request:
+    branches: [develop, master]
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    name: rules check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          # The generator is stdlib-only and has no Python floor above 3.9.
+          python-version: "3.12"
+      - name: Install the toolchain pins
+        run: pip install -r requirements-dev.txt
+      - name: Check the vendored rules against their sources
+        run: python scripts/rules.py check
+      - name: Check the compiled pins against their inputs
+        run: pytest tests/test_pins.py
+      # D2 keeps the gates in this job rather than a second workflow: branch
+      # protection binds to the single name `rules check`, so a separate job
+      # could not gate a merge until H2 landed.
+      - name: Lint the tree
+        run: ruff check .
+      - name: Check the formatting
+        run: ruff format --check .
+      - name: Run the suite above the coverage floor
+        run: pytest --cov
