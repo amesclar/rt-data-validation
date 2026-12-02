@@ -110,6 +110,13 @@
   tables match `EXPECTED_ACTIVATIONS` and `DURATION_MAP` in the tool. The front-page link waits for
   E2, so no page names a README this tree does not have yet.
 
+- SCRUM-471 states the repository's terms. `LICENSE` is MIT, chosen because the tool is a
+  small, dependency-light utility meant to be copied into other test benches; `CONTRIBUTING.md`
+  records that reason, the branch/commit/pull-request convention, the required check by its exact
+  name (`rules check`) and the pre-convention history (the lowercase `scrum-72` key, no pull
+  requests). `.github/CODEOWNERS` requests `@amesclar` on every pull request and on `.rules/core` by
+  path. H2 adds the review requirement this page only describes.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
