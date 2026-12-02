@@ -272,6 +272,15 @@ rather than a release.
   hand edit fails and a regenerated pair passes; `references.md` documents the pip-compile regeneration.
   CI installs `requirements-dev.txt` and runs the drift test in the `rules check` job.
 
+- SCRUM-481 makes the pins reproducible. Both `.txt` files are now the actual `pip-compile` 7.7.0
+  output (`--upgrade --no-header --no-emit-index-url --no-emit-trusted-host --no-strip-extras`), so
+  the dev file no longer carries a `-r requirements.txt` line the compiler never writes, and the
+  regeneration in `references.md` reproduces the committed files. `pip-tools` joins the toolchain pins,
+  and `tests/test_pins.py` recompiles each pair into a temporary file and compares the whole file, so a
+  hand edit to a transitive pin fails too. The runtime transitives moved with the regeneration:
+  contourpy 1.4.0, fonttools 4.69.1, kiwisolver 1.5.1, packaging 26.4, pyparsing 3.3.3, and in the
+  toolchain pluggy 1.7.0, iniconfig 2.3.1, pygments 2.21.0.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
