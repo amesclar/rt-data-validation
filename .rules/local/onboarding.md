@@ -140,6 +140,12 @@
   `serial_junit_wrapper.py`, because B2 and B4 removed them, and it warns that the sample excerpt is
   truncated. `docs/index.md` now links the front page.
 
+- SCRUM-478 releases 0.1.0 from the release branch. `docs/releases/0.1.0.md` names the gates
+  (`rules check` and `CodeQL Python`), the pins, the CSV and PNG artefacts and the retired first
+  generation; `VERSION` holds `0.1.0` and the console header prints it. `master` is advanced from
+  `develop` by a pull request first, because it still held the superseded generation and a tag on it
+  would have released that instead. The tag is `v0.1.0` on the `master` head.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
