@@ -35,9 +35,10 @@
 
 - B4 runs the tool in a venv, and the container stays out (SCRUM-479). `requirements.txt` re-pins
   `numpy==2.5.5` in the same change, because `numpy==2.4.0` is yanked ("Backward compatibility
-  bug"). Verified here: a fresh venv installs `requirements.txt` without the yanked-version warning, and
-  `rt_data_validation.py --sut tests/data/sut_sample.log --test tests/data/test_driver_sample.log`
-  prints its PASS report and exits 0. SCRUM-466's acceptance records that run instead of a build.
+  bug"). Verified here: a fresh venv installs `requirements.txt` without the yanked-version warning, and `rt_data_validation.py --sut tests/data/sut_sample.log --test tests/data/test_driver_sample.log`
+  ran and exited 0. The excerpt is shorter than its cycle, so once the parser reads it again the
+  report names the buzzers it does not carry instead of reporting PASS (SCRUM-480); SCRUM-466's
+  acceptance records that run instead of a build.
 
 - C1 splits the pins (SCRUM-464). `requirements.in` feeds the runtime `requirements.txt`: matplotlib
   3.10.8 (Agg is selected before pyplot), numpy 2.5.5, pillow 12.0.0, python-dateutil and six, plus
@@ -55,6 +56,18 @@
   hand edit to a transitive pin fails too. The runtime transitives moved with the regeneration:
   contourpy 1.4.0, fonttools 4.69.1, kiwisolver 1.5.1, packaging 26.4, pyparsing 3.3.3, and in the
   toolchain pluggy 1.7.0, iniconfig 2.3.1, pygments 2.21.0.
+
+- SCRUM-480 restores the gate baseline. `parse_log_line` accepts the prefix the spec writes and
+  every fixture carries, `[<timestamp>.`, with or without a fractional part; the old pattern
+  demanded three to six digits and a closing bracket that no log line has, so nothing parsed. The
+  label-consistency check the spec's Consistency section names is back, so a `BuzzerEvent` or
+  `EndEvent` whose `whichtest` disagrees with its `StartEvent` fails alignment and names its line.
+  The tests that described the retired capture path follow the tool: they read `drift_records` (not
+  `drift_data`), the 30 s buzzer logged at `09:00:31.500` drifts 1500 ms (not 1000 ms), and a
+  line-number error reads `[Line 7]` (not `[SUT Line 7]`). `ruff check .`, `ruff format --check .`
+  and `pytest` are green, the twenty lint findings and six test failures gone; `ruff format` also
+  formatted the hand-vendored `scripts/rules.py`, and `python3 scripts/rules.py check` still
+  passes.
 
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
