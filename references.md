@@ -30,8 +30,11 @@ source .venv/bin/activate
 ```
 
 ### Run Tests
-```
-pytest
+
+The gate is the command `.rules/stack.md` names; the 80 floor lives in `.coveragerc`.
+
+```bash
+pytest --cov
 ```
 
 ### Create Virtual Environment

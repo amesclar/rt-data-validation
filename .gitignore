@@ -2,3 +2,4 @@
 *png
 *pyc
 logs
+.coverage
