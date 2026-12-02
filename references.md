@@ -31,27 +31,31 @@ source .venv/bin/activate
 
 ### Run Tests
 ```
-pytest test_validation.py
+pytest
 ```
 
 ### Create Virtual Environment
 
 ```bash
 python3 -m venv .venv
-source venv/bin/activate
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ### Install Dependencies
 
 ```bash
-pip install --no-cache-dir -r requirements.txt
+pip install --no-cache-dir -r requirements.txt          # runtime only
+pip install --no-cache-dir -r requirements-dev.txt      # runtime plus the toolchain
 ```
 
-### Capture Dependencies
+### Regenerate the Pinned Files
 
 ```bash
-pip freeze > requirements.txt
+pip install pip-tools
+pip-compile --quiet --no-emit-index-url --no-emit-trusted-host requirements.in
+pip-compile --quiet --no-emit-index-url --no-emit-trusted-host requirements-dev.in
+pytest tests/test_pins.py
 ```
 
 ### Deactivate Virtual Environment

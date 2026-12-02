@@ -19,5 +19,9 @@ jobs:
         with:
           # The generator is stdlib-only and has no Python floor above 3.9.
           python-version: "3.12"
+      - name: Install the toolchain pins
+        run: pip install -r requirements-dev.txt
       - name: Check the vendored rules against their sources
         run: python scripts/rules.py check
+      - name: Check the compiled pins against their inputs
+        run: pytest tests/test_pins.py
