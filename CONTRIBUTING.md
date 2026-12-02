@@ -23,11 +23,16 @@ agent tools; this page and that file must not contradict each other.
 
 ## Required checks
 
-The required check is **`rules check`**, the job in
-[`.github/workflows/rules.yml`](.github/workflows/rules.yml). It runs, in order:
-`python scripts/rules.py check`, the compiled-pin drift test, `ruff check .`,
-`ruff format --check .` and the full `pytest --cov` suite above the floor in
-`.coveragerc`. `rules.json` records the same string in `required_checks`.
+Two checks are required, by the names the workflows report:
+
+- **`rules check`**, the job in [`.github/workflows/rules.yml`](.github/workflows/rules.yml).
+  It runs, in order: `python scripts/rules.py check`, the compiled-pin drift test,
+  `ruff check .`, `ruff format --check .` and the full `pytest --cov` suite above
+  the floor in `.coveragerc`.
+- **`CodeQL Python`**, the job in [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml),
+  which scans the Python sources on every pull request and on `master`.
+
+`rules.json` records the same names in `required_checks`.
 
 ## Pre-convention history
 

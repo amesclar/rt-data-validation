@@ -1,0 +1,14 @@
+# Dependabot for both pin files (pip scans every requirements*.txt in the
+# directory) and for the workflow actions (SCRUM-474).
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
