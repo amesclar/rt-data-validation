@@ -294,6 +294,18 @@ rather than a release.
   formatted the hand-vendored `scripts/rules.py`, and `python3 scripts/rules.py check` still
   passes.
 
+- SCRUM-461 moves the tests under `tests/` and makes the coverage floor real. `test_validation.py`
+  left the repository root for `tests/test_validation.py`, `pytest.ini` sets `testpaths = tests` and
+  `pythonpath = .`, and `.coveragerc` holds the 80 floor the stack profile's `pytest --cov` command
+  enforces: the suite stands at 96%, so a commit that drops below 80 fails the run rather than a
+  document. The original seven tests keep their assertions; the new cases cover the tolerant
+  timestamp prefix (no fraction, 1/3/6 digits, malformed XML), the 250 ms duration tolerance at
+  0.25 s and just past it (0.250001 s), a full 1min activation table with zero drift, count mismatch,
+  `discover_log_pairs`, `print_stats`, and the CSV column contract (`run,iteration,label,sec,drift_ms`).
+  The suite exposed one real defect: `print_stats` called `statistics.stdev` on a single drift record
+  and raised `StatisticsError`, so a one-buzzer pair crashed after validation; it now prints `n/a`
+  for the deviation when there is one sample.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,

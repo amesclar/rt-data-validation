@@ -1,0 +1,8 @@
+# The tests gate in .rules/stack.md runs `pytest --cov`; the floor lives here
+# rather than in prose, so a drop below it fails the run (SCRUM-461).
+[run]
+source = rt_data_validation
+
+[report]
+fail_under = 80
+show_missing = true

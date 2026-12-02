@@ -290,7 +290,11 @@ def print_stats(drift_records):
     drifts = [r["drift_ms"] for r in drift_records]
     print("\n" + "-" * 40 + "\nTIMING STATISTICS (ms)\n" + "-" * 40)
     print(f"Mean (Average) : {statistics.mean(drifts):>8.3f} ms")
-    print(f"Std Deviation  : {statistics.stdev(drifts):>8.3f} ms")
+    if len(drifts) > 1:
+        print(f"Std Deviation  : {statistics.stdev(drifts):>8.3f} ms")
+    else:
+        # statistics.stdev needs two samples; a one-buzzer pair is valid.
+        print("Std Deviation  :      n/a ms")
     print(f"Max Drift      : {max(drifts):>8.3f} ms")
     print(f"Min Drift      : {min(drifts):>8.3f} ms")
     print("-" * 40)
