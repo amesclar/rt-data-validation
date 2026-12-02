@@ -352,6 +352,12 @@ rather than a release.
   setup. Dependabot's first pull request arrives after the configuration is on the default branch;
   it cannot be forced from here.
 
+- SCRUM-475 protects the trunk. `develop` and `master` require a pull request, one approving review,
+  the exact checks the workflows report (`rules check` and `CodeQL Python`), and forbid force pushes
+  and deletions. The repository has one maintainer, so `enforce_admins` stays false: the owner's
+  admin role can still merge without a second reviewer, while a non-admin push and a failing check
+  are rejected. Read back from the branch-protection API after applying it.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
