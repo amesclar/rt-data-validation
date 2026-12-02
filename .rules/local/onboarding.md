@@ -1,8 +1,11 @@
 ## Onboarding state
 
 - `required_checks` in `rules.json` is the exact job name in `.github/workflows/rules.yml`: `rules
-  check`. D2 and H1 add their own names to that string as their workflows land, and H2 quotes them
-  verbatim.
+  check`. D2 keeps its gates inside that job rather than a second `tests.yml` (SCRUM-465): branch
+  protection binds to the single name and a second job could not gate a merge until H2 landed, and
+  B4 retired the container whose Python 3.11 the ticket wanted to match, so it does not add a
+  version matrix either. H1 still adds its own name to that string as its workflow lands, and H2
+  quotes them verbatim.
 - `.rules/stack.md` is hand-written: `ai-rules` v0.1.0 ships no `python-cli` profile, so `sync` records
   no profile and `check` warns about it. G1 proposes the profile upstream and I2 deletes this file.
 - No target declares an `inventory`, so `.freebuff/rules.md` carries the rules with no workflow
@@ -86,6 +89,11 @@
   `generate_plot` on a hand-built record list in a temporary directory, asserts the selected backend
   is `agg`, and opens the written `drift_analysis.png` with pillow to check it is neither empty nor
   1x1. The matplotlib pin already carries Agg, so no dependency changed.
+
+- SCRUM-465 makes CI run the gates. The `rules check` job now also runs `ruff check .`,
+  `ruff format --check .` and the full `pytest --cov` suite, so the green baseline is no longer
+  verified locally only. The `tests check` name the ticket proposed is not added: D1 put the suite
+  under `tests/`, and the single required check already installs `requirements-dev.txt`.
 
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
