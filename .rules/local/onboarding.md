@@ -102,6 +102,14 @@
   test checks the header's `version` column. The CSV contract is now
   `run,version,iteration,label,sec,drift_ms`.
 
+- SCRUM-470 writes the docs set. `docs/index.md` lists every page and
+  `docs/product-requirements.md` carries the inputs (both log formats line by line), the outputs,
+  the 250 ms tolerance and why, the activation tables, the hardware context the records assume and
+  what is out of scope. It states that the log-pair generation is current and the XML/JUnit path is
+  retired, and it carries the CSV column contract `run,version,iteration,label,sec,drift_ms`. Its
+  tables match `EXPECTED_ACTIVATIONS` and `DURATION_MAP` in the tool. The front-page link waits for
+  E2, so no page names a README this tree does not have yet.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
