@@ -9,6 +9,7 @@ arithmetic against a hand-built pair, and the CSV column contract.
 
 import csv
 from datetime import datetime
+from pathlib import Path
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -16,6 +17,7 @@ import pytest
 from PIL import Image
 
 from rt_data_validation import (
+    VERSION,
     discover_log_pairs,
     generate_plot,
     main,
@@ -247,10 +249,18 @@ def test_csv_column_contract(tmp_path, monkeypatch, capsys):
     with (tmp_path / "out.csv").open(newline="") as handle:
         reader = csv.DictReader(handle)
         rows = list(reader)
-    assert reader.fieldnames == ["run", "iteration", "label", "sec", "drift_ms"]
+    assert reader.fieldnames == [
+        "run",
+        "version",
+        "iteration",
+        "label",
+        "sec",
+        "drift_ms",
+    ]
     assert rows and rows[0]["run"] == "custom"
+    assert rows[0]["version"] == VERSION
     assert (tmp_path / "drift_analysis.png").stat().st_size > 0
-    assert "VALIDATION REPORT: custom" in capsys.readouterr().out
+    assert f"VALIDATION REPORT (v{VERSION}): custom" in capsys.readouterr().out
 
 
 def test_generate_plot_is_headless_and_writes_a_real_png(tmp_path, monkeypatch):
@@ -283,6 +293,11 @@ def test_discover_log_pairs(tmp_path):
 
 def test_discover_log_pairs_missing_directory(tmp_path):
     assert discover_log_pairs(str(tmp_path / "absent")) == []
+
+
+def test_version_file_is_the_single_source():
+    expected = (Path(__file__).resolve().parents[1] / "VERSION").read_text().strip()
+    assert VERSION == expected
 
 
 def test_print_stats_without_records(capsys):

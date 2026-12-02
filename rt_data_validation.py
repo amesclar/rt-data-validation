@@ -7,6 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from datetime import datetime
+from pathlib import Path
 
 # Use 'Agg' backend for matplotlib to support headless environments (servers)
 import matplotlib
@@ -17,6 +18,10 @@ import matplotlib.pyplot as plt
 # ---------------------------------------------------------------------
 # CONFIGURATION
 # ---------------------------------------------------------------------
+
+# VERSION is the release's single source; the report header and the CSV read it,
+# so releasing edits this file and nothing else (SCRUM-469).
+VERSION = Path(__file__).with_name("VERSION").read_text(encoding="utf-8").strip()
 
 EXPECTED_ACTIVATIONS = {
     "1min": {
@@ -238,6 +243,7 @@ def run_validation(test_path, sut_path):
             ) * 1000
             report["drift_records"].append(
                 {
+                    "version": VERSION,
                     "iteration": p_item["iteration"],
                     "label": sut.sequence_label,
                     "sec": sec,
@@ -346,7 +352,7 @@ def main():
 
         # Console Summary
         print(f"\n{'=' * 60}")
-        print(f"VALIDATION REPORT: {ts}")
+        print(f"VALIDATION REPORT (v{VERSION}): {ts}")
         print(f"Test Log: {os.path.basename(test_path)}")
         print(f"SUT Log : {os.path.basename(sut_path)}")
         print(f"{'-' * 60}")
