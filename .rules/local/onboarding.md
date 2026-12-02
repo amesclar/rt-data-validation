@@ -117,6 +117,16 @@
   requests). `.github/CODEOWNERS` requests `@amesclar` on every pull request and on `.rules/core` by
   path. H2 adds the review requirement this page only describes.
 
+- SCRUM-474 adds the watchers. `.github/workflows/codeql.yml` runs `github/codeql-action` v4
+  (the Node 24 major; v3 is deprecated in December 2026) against Python on pull requests into
+  `develop` and `master`, on pushes and weekly; its check name is `CodeQL Python`, now recorded in
+  `rules.json` and `CONTRIBUTING.md`. `.github/dependabot.yml` covers pip (both `requirements*.txt`
+  in the root) and github-actions, weekly. Read from the repository API, not enabled again: secret
+  scanning `enabled`, secret-scanning push protection `enabled`, Dependabot security updates
+  `enabled`; code scanning default setup was `not-configured`, so this workflow is the advanced
+  setup. Dependabot's first pull request arrives after the configuration is on the default branch;
+  it cannot be forced from here.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,

@@ -33,7 +33,7 @@ placeholders from `rules.json`; it does not rewrite them.
   `develop` or `master`, not even for a one-line or rules-only change. If you notice uncommitted
   work on either branch, create the branch first and commit there.
 - **Nothing is complete until the required checks pass.** Merge only when every check branch protection
-  requires is green: rules check. Do not use an administrator bypass; if a bypass seems necessary,
+  requires is green: rules check, CodeQL Python. Do not use an administrator bypass; if a bypass seems necessary,
   ask.
 - **Mark the ticket done when the checks pass,** before the merge. Skip a ticket that is already done,
   and do not mark one done when the pull request only partly delivers it — comment why instead. If a check
@@ -341,6 +341,16 @@ rather than a release.
   name (`rules check`) and the pre-convention history (the lowercase `scrum-72` key, no pull
   requests). `.github/CODEOWNERS` requests `@amesclar` on every pull request and on `.rules/core` by
   path. H2 adds the review requirement this page only describes.
+
+- SCRUM-474 adds the watchers. `.github/workflows/codeql.yml` runs `github/codeql-action` v4
+  (the Node 24 major; v3 is deprecated in December 2026) against Python on pull requests into
+  `develop` and `master`, on pushes and weekly; its check name is `CodeQL Python`, now recorded in
+  `rules.json` and `CONTRIBUTING.md`. `.github/dependabot.yml` covers pip (both `requirements*.txt`
+  in the root) and github-actions, weekly. Read from the repository API, not enabled again: secret
+  scanning `enabled`, secret-scanning push protection `enabled`, Dependabot security updates
+  `enabled`; code scanning default setup was `not-configured`, so this workflow is the advanced
+  setup. Dependabot's first pull request arrives after the configuration is on the default branch;
+  it cannot be forced from here.
 
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
