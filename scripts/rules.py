@@ -47,7 +47,16 @@ MANIFEST_PATH = Path(".rules/upstream.json")
 GROUP_DIR = Path(".rules/group")
 LOCAL_DIR = Path(".rules/local")
 
-CONFIG_KEYS = {"$comment", "upstream", "ref", "stack", "params", "targets", "overrides", "note"}
+CONFIG_KEYS = {
+    "$comment",
+    "upstream",
+    "ref",
+    "stack",
+    "params",
+    "targets",
+    "overrides",
+    "note",
+}
 REQUIRED_KEYS = ("upstream", "ref", "stack", "params", "targets")
 
 PLACEHOLDER = re.compile(r"\{([a-z][a-z0-9_]*)\}")
@@ -127,7 +136,9 @@ def load_upstream(root: Path = ROOT) -> dict:
     """Return the vendored upstream manifest, which `sync` writes."""
     path = root / MANIFEST_PATH
     if not path.is_file():
-        raise RulesError(f"{MANIFEST_PATH} is missing. Run: python scripts/rules.py sync")
+        raise RulesError(
+            f"{MANIFEST_PATH} is missing. Run: python scripts/rules.py sync"
+        )
     return _read_json(path)
 
 
@@ -140,7 +151,9 @@ def targets(config: dict) -> list[dict]:
         elif isinstance(entry, dict) and entry.get("path"):
             result.append({"variant": "rules", **entry})
         else:
-            raise RulesError(f"a target in {CONFIG} is neither a path nor an object with one")
+            raise RulesError(
+                f"a target in {CONFIG} is neither a path nor an object with one"
+            )
     return result
 
 
@@ -160,7 +173,9 @@ def resolve_params(config: dict, manifest: dict) -> dict[str, str]:
                     raise RulesError(f"parameter '{name}' must be an integer")
                 floor = spec.get("min")
                 if floor is not None and value < floor:
-                    raise RulesError(f"parameter '{name}' is {value}; the upstream floor is {floor}")
+                    raise RulesError(
+                        f"parameter '{name}' is {value}; the upstream floor is {floor}"
+                    )
             elif not isinstance(value, str):
                 raise RulesError(f"parameter '{name}' must be a string")
             resolved[name] = str(value)
@@ -202,7 +217,9 @@ def core_rules(root: Path, manifest: dict) -> dict[str, tuple[str, str]]:
     return rules
 
 
-def overrides(root: Path, config: dict, manifest: dict, core: dict[str, tuple[str, str]]) -> tuple[dict, list[str]]:
+def overrides(
+    root: Path, config: dict, manifest: dict, core: dict[str, tuple[str, str]]
+) -> tuple[dict, list[str]]:
     """Return the declared overrides and the warnings they raise, or fail on one they may not make."""
     declared: dict[str, dict] = {}
     warnings: list[str] = []
@@ -210,7 +227,9 @@ def overrides(root: Path, config: dict, manifest: dict, core: dict[str, tuple[st
     for entry in config.get("overrides", []):
         rule = entry.get("rule", "")
         if rule not in core:
-            raise RulesError(f"override names a rule the upstream does not ship: {rule}")
+            raise RulesError(
+                f"override names a rule the upstream does not ship: {rule}"
+            )
         if rule not in allowed:
             raise RulesError(f"rule is not overridable upstream: {rule}")
         for key in ("text", "by", "approved"):
@@ -218,7 +237,9 @@ def overrides(root: Path, config: dict, manifest: dict, core: dict[str, tuple[st
                 raise RulesError(f"override for '{rule}' has no {key}")
         base = entry.get("base_sha")
         if not base:
-            raise RulesError(f"override for '{rule}' has no base_sha: name the file it was approved against")
+            raise RulesError(
+                f"override for '{rule}' has no base_sha: name the file it was approved against"
+            )
         label, _ = core[rule]
         if base != _sha256(root / label):
             warnings.append(
@@ -249,7 +270,9 @@ def _hook_lines(path: Path, root: Path) -> list[str]:
         name = hook.get("name", "hook")
         trigger = hook.get("trigger", "unknown")
         description = hook.get("description", "")
-        lines.append(f"- `{_label(path, root)}` ({trigger}): {name}. {description}".rstrip())
+        lines.append(
+            f"- `{_label(path, root)}` ({trigger}): {name}. {description}".rstrip()
+        )
     return lines
 
 
@@ -271,7 +294,9 @@ def inventory(root: Path, target: dict) -> str:
         for path in sorted(directory.glob("*/SKILL.md")):
             fields = read_skill(path)
             name = fields.get("name", path.parent.name)
-            parts.append(f"- `{name}` — {fields.get('description', '')} (`{_label(path, root)}`)\n")
+            parts.append(
+                f"- `{name}` — {fields.get('description', '')} (`{_label(path, root)}`)\n"
+            )
     if "hooks" in options:
         directory = root / options["hooks"]
         parts.append("\n## Post-task hooks\n\n")
@@ -286,7 +311,11 @@ def render_body(root: Path, config: dict, manifest: dict) -> tuple[str, list[str
     core = core_rules(root, manifest)
     declared, warnings = overrides(root, config, manifest, core)
     stack = stack_text(root, config)
-    parts = [HEADER.format(upstream=config["upstream"], ref=config["ref"], stack=config["stack"])]
+    parts = [
+        HEADER.format(
+            upstream=config["upstream"], ref=config["ref"], stack=config["stack"]
+        )
+    ]
     for rule, (label, text) in core.items():
         if rule in declared:
             entry = declared[rule]
@@ -296,13 +325,17 @@ def render_body(root: Path, config: dict, manifest: dict) -> tuple[str, list[str
                 f"<!-- overridden: {rule} by {entry['by']} ({entry['approved']}) -->\n"
             )
         else:
-            parts.append(f"\n---\n<!-- from {label} -->\n\n{_substitute(text, params)}\n")
+            parts.append(
+                f"\n---\n<!-- from {label} -->\n\n{_substitute(text, params)}\n"
+            )
     parts.append(
         f"\n---\n<!-- from {_label(root / STACK_PATH, root)} ({config['stack']}) -->\n\n{_substitute(stack, params)}\n"
     )
     for directory in (GROUP_DIR, LOCAL_DIR):
         for path in sorted((root / directory).glob("*.md")):
-            parts.append(f"\n---\n<!-- from {_label(path, root)} -->\n\n{path.read_text(encoding='utf-8').strip()}\n")
+            parts.append(
+                f"\n---\n<!-- from {_label(path, root)} -->\n\n{path.read_text(encoding='utf-8').strip()}\n"
+            )
     return "".join(parts), warnings
 
 
@@ -322,7 +355,9 @@ def render_targets(root: Path = ROOT) -> tuple[dict[Path, str], list[str]]:
             raise RulesError(f"unknown target variant '{variant}' in {CONFIG}")
         limit = target.get("limit")
         if limit is not None and len(content) > limit:
-            raise RulesError(f"{target['path']} is {len(content)} characters; limit is {limit}")
+            raise RulesError(
+                f"{target['path']} is {len(content)} characters; limit is {limit}"
+            )
         outputs[root / target["path"]] = content
     return outputs, warnings
 
@@ -352,13 +387,17 @@ def check(root: Path = ROOT) -> tuple[list[str], list[str]]:
         return [str(error)], []
     problems = vendored_problems(root, manifest)
     if not manifest.get("profile"):
-        warnings.append(f"warning: {STACK_PATH} is hand-written; propose it upstream as a profile")
+        warnings.append(
+            f"warning: {STACK_PATH} is hand-written; propose it upstream as a profile"
+        )
     for path, content in outputs.items():
         label = _label(path, root)
         if not path.is_file():
             problems.append(f"{label} is missing; run: python scripts/rules.py render")
         elif path.read_text(encoding="utf-8") != content:
-            problems.append(f"{label} is out of date with its sources; run: python scripts/rules.py render")
+            problems.append(
+                f"{label} is out of date with its sources; run: python scripts/rules.py render"
+            )
     return problems, warnings
 
 
@@ -372,7 +411,9 @@ def upstream_tree(root: Path, upstream: str, ref: str) -> Iterator[Path]:
             raise RulesError(f"the upstream is not a directory: {upstream}")
         version = f"v{_read_json(source / 'manifest.json').get('version', '')}"
         if version != ref:
-            raise RulesError(f"{upstream} carries {version}, not {ref}: a copy vendors the tag it names")
+            raise RulesError(
+                f"{upstream} carries {version}, not {ref}: a copy vendors the tag it names"
+            )
         yield source
         return
     git = shutil.which("git")
@@ -381,8 +422,18 @@ def upstream_tree(root: Path, upstream: str, ref: str) -> Iterator[Path]:
     with tempfile.TemporaryDirectory(prefix="rules-sync-") as workspace:
         target = Path(workspace) / "upstream"
         environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
-        completed = subprocess.run(  # noqa: S603 - fixed argv, no shell, resolved executable
-            [git, "clone", "--depth", "1", "--branch", ref, "--quiet", upstream, str(target)],
+        completed = subprocess.run(
+            [
+                git,
+                "clone",
+                "--depth",
+                "1",
+                "--branch",
+                ref,
+                "--quiet",
+                upstream,
+                str(target),
+            ],
             capture_output=True,
             text=True,
             env=environment,
@@ -390,7 +441,9 @@ def upstream_tree(root: Path, upstream: str, ref: str) -> Iterator[Path]:
         )
         if completed.returncode != 0:
             detail = completed.stderr.strip().splitlines()
-            raise RulesError(f"cannot fetch {upstream} at {ref}: {detail[-1] if detail else 'git failed'}")
+            raise RulesError(
+                f"cannot fetch {upstream} at {ref}: {detail[-1] if detail else 'git failed'}"
+            )
         yield target
 
 
@@ -405,7 +458,9 @@ def sync(root: Path = ROOT, ref: str | None = None) -> list[str]:
         if f"v{manifest.get('version', '')}" != ref:
             raise RulesError(f"{ref} carries version {manifest.get('version')}")
         if _version(GENERATOR_VERSION) < _version(manifest.get("generator", "0")):
-            raise RulesError(f"{ref} needs generator {manifest['generator']}; this copy has {GENERATOR_VERSION}")
+            raise RulesError(
+                f"{ref} needs generator {manifest['generator']}; this copy has {GENERATOR_VERSION}"
+            )
         core_dir = root / CORE_DIR
         core_dir.mkdir(parents=True, exist_ok=True)
         for stale in core_dir.glob("*.md"):
@@ -414,18 +469,24 @@ def sync(root: Path = ROOT, ref: str | None = None) -> list[str]:
         for name in manifest.get("core", []):
             source_file = source / "core" / name
             if not source_file.is_file():
-                raise RulesError(f"the upstream manifest lists a missing file: core/{name}")
+                raise RulesError(
+                    f"the upstream manifest lists a missing file: core/{name}"
+                )
             destination = core_dir / name
             shutil.copyfile(source_file, destination)
             files[_label(destination, root)] = _sha256(destination)
         stack = config["stack"]
         stack_path = root / STACK_PATH
         profile = None
-        previous = _read_json(root / MANIFEST_PATH) if (root / MANIFEST_PATH).is_file() else {}
+        previous = (
+            _read_json(root / MANIFEST_PATH) if (root / MANIFEST_PATH).is_file() else {}
+        )
         if stack in manifest.get("profiles", []):
             source_file = source / "profiles" / f"{stack}.md"
             if not source_file.is_file():
-                raise RulesError(f"the upstream lists the profile {stack} but ships no file for it")
+                raise RulesError(
+                    f"the upstream lists the profile {stack} but ships no file for it"
+                )
             stack_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source_file, stack_path)
             files[_label(stack_path, root)] = _sha256(stack_path)
@@ -444,16 +505,22 @@ def sync(root: Path = ROOT, ref: str | None = None) -> list[str]:
             "overridable": manifest.get("overridable", []),
             "params": manifest.get("params", {}),
         }
-        (root / MANIFEST_PATH).write_text(json.dumps(vendored, indent=2) + "\n", encoding="utf-8")
+        (root / MANIFEST_PATH).write_text(
+            json.dumps(vendored, indent=2) + "\n", encoding="utf-8"
+        )
         config["ref"] = ref
-        (root / CONFIG).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+        (root / CONFIG).write_text(
+            json.dumps(config, indent=2) + "\n", encoding="utf-8"
+        )
         warnings: list[str] = []
         if stack_path.is_file():
             outputs, warnings = render_targets(root)
             _write(root, outputs)
     summary = [f"vendored {len(files)} file(s) at {ref}"]
     if profile is None:
-        summary.append(f"warning: no stack profile for '{stack}' upstream: write {STACK_PATH} with your gate commands")
+        summary.append(
+            f"warning: no stack profile for '{stack}' upstream: write {STACK_PATH} with your gate commands"
+        )
     return summary + warnings
 
 
