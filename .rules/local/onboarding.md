@@ -38,3 +38,11 @@
   bug"). Verified here: a fresh venv installs `requirements.txt` without the yanked-version warning, and
   `rt_data_validation.py --sut tests/data/sut_sample.log --test tests/data/test_driver_sample.log`
   prints its PASS report and exits 0. SCRUM-466's acceptance records that run instead of a build.
+
+- C1 splits the pins (SCRUM-464). `requirements.in` feeds the runtime `requirements.txt`: matplotlib
+  3.10.8 (Agg is selected before pyplot), numpy 2.5.5, pillow 12.0.0, python-dateutil and six, plus
+  the matplotlib transitives; pytest, pluggy, iniconfig and Pygments leave it. `requirements-dev.in`
+  adds pytest 9.0.2, pytest-cov 7.1.0 and ruff 0.17.6 on top of the runtime pins, and its compiled
+  file carries coverage 7.18.0. `tests/test_pins.py` compares every direct pin with its `.in` input, so a
+  hand edit fails and a regenerated pair passes; `references.md` documents the pip-compile regeneration.
+  CI installs `requirements-dev.txt` and runs the drift test in the `rules check` job.

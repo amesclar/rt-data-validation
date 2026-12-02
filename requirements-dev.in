@@ -1,0 +1,6 @@
+# Toolchain inputs (SCRUM-464) on top of the runtime pins.
+-r requirements.in
+
+pytest==9.0.2
+pytest-cov==7.1.0
+ruff==0.17.6
