@@ -216,3 +216,11 @@
   is 77 lines and the largest is `rt_data_validation.py` at 399. The output stayed
   byte-identical: the rendered targets and a `sync v0.2.3` run, stdout included, match the
   pre-split tree, and `check` is still the gate.
+
+- SCRUM-542 releases 0.1.5. Nothing in the tool's behaviour changed: `VERSION` moves to
+  0.1.5 so a tag names the tree that carries the rules renderer split (SCRUM-538, merged
+  as d8338f1 from PR #35), and `docs/releases/0.1.5.md` says what moved (the 572-line
+  `scripts/rules.py` becoming a 77-line CLI plus `scripts/ruleslib/`) and what did not
+  (the parser, the tolerance, the CSV columns, the pins, the gates). No dependency
+  moved, so no deep-review line applies. `master` advances from `develop` by a pull request
+  before the tag, so `v0.1.5` is cut from the branch it belongs to.
