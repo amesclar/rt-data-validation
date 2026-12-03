@@ -195,3 +195,13 @@
   `docs/releases/0.1.3.md` says what moved and what did not (the parser, the tolerance,
   the CSV columns, the pins, the gates). `master` advances from `develop` by a pull
   request before the tag, so `v0.1.3` is cut from the branch it belongs to.
+
+- SCRUM-537 releases 0.1.4. Nothing in the tool changed: `VERSION` moves to 0.1.4 so a
+  tag names the tree that carries the matplotlib 3.11.2 bump (SCRUM-536, merged as 045620e
+  from PR #25), and `docs/releases/0.1.4.md` says what moved (the pin, the Python 3.11
+  floor, the text and font stack, and why no tolerance moved) and what did not (the parser,
+  the tolerance, the CSV columns, the gates). Because the patch touches dependencies, the
+  notes also carry the deep review: `pip-audit` is clean, the docs links resolve, and the
+  572-line `scripts/rules.py` is the one file over the ~400-line mark (SCRUM-538). `master`
+  advances from `develop` by a pull request before the tag, so `v0.1.4` is cut from the
+  branch it belongs to.
