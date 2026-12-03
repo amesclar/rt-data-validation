@@ -27,7 +27,7 @@ packaging==26.4
     #   matplotlib
     #   pytest
     #   wheel
-pillow==12.0.0
+pillow==13.0.0
     # via
     #   -r requirements.in
     #   matplotlib
@@ -45,7 +45,7 @@ pyproject-hooks==1.3.3
     # via
     #   build
     #   pip-tools
-pytest==9.0.2
+pytest==9.0.3
     # via
     #   -r requirements-dev.in
     #   pytest-cov
