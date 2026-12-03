@@ -457,6 +457,12 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   setup-python v6's node24 move for v2.327.1), which `ubuntu-latest` on GitHub-hosted runners
   satisfies.
 
+- SCRUM-534 releases 0.1.3. Nothing in the tool changed: `VERSION` moves to 0.1.3 so a
+  tag names the tree that carries the v0.2.3 re-pin (SCRUM-531, merged as 472fa96), and
+  `docs/releases/0.1.3.md` says what moved and what did not (the parser, the tolerance,
+  the CSV columns, the pins, the gates). `master` advances from `develop` by a pull
+  request before the tag, so `v0.1.3` is cut from the branch it belongs to.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
