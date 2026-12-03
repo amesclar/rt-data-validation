@@ -205,3 +205,22 @@
   572-line `scripts/rules.py` is the one file over the ~400-line mark (SCRUM-538). `master`
   advances from `develop` by a pull request before the tag, so `v0.1.4` is cut from the
   branch it belongs to.
+
+- SCRUM-538 splits the rules renderer. `scripts/rules.py` keeps the CLI and every message
+  (`render`, `check`, `sync`, the usage line, each `FAIL`/`OK` and the `Wrote ... bytes`
+  lines), and the phases move to `scripts/ruleslib/`: `config.py` holds the paths,
+  `rules.json` and the upstream manifest, the parameters and the stack profile; `layers.py`
+  reads the vendored core, the overrides and the skills/hooks inventory; `render.py` holds
+  the body, the targets, the drift check and the writer; `sync.py` holds the upstream clone
+  and the recorded manifest. No source file is over the ~400-line mark now: `scripts/rules.py`
+  is 77 lines and the largest is `rt_data_validation.py` at 399. The output stayed
+  byte-identical: the rendered targets and a `sync v0.2.3` run, stdout included, match the
+  pre-split tree, and `check` is still the gate.
+
+- SCRUM-542 releases 0.1.5. Nothing in the tool's behaviour changed: `VERSION` moves to
+  0.1.5 so a tag names the tree that carries the rules renderer split (SCRUM-538, merged
+  as d8338f1 from PR #35), and `docs/releases/0.1.5.md` says what moved (the 572-line
+  `scripts/rules.py` becoming a 77-line CLI plus `scripts/ruleslib/`) and what did not
+  (the parser, the tolerance, the CSV columns, the pins, the gates). No dependency
+  moved, so no deep-review line applies. `master` advances from `develop` by a pull request
+  before the tag, so `v0.1.5` is cut from the branch it belongs to.

@@ -15,6 +15,8 @@ relative link resolves.
   tool's behaviour unchanged.
 - [Release 0.1.4](releases/0.1.4.md) — matplotlib 3.11.2, its Python 3.11 floor and the
   deep review, with the tool's behaviour unchanged.
+- [Release 0.1.5](releases/0.1.5.md) — the rules renderer split into `scripts/ruleslib/`,
+  with the tool's behaviour unchanged.
 
 The repository's front page, [README.md](../README.md), is the short version: what
 the tool is and how to run it. This directory carries the detail.
