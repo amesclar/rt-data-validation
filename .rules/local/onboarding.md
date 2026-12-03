@@ -151,6 +151,12 @@
   `develop` by a pull request first, because it still held the superseded generation and a tag on it
   would have released that instead. The tag is `v0.1.0` on the `master` head.
 
+- SCRUM-508 releases 0.1.1. Nothing in the tool changed: `VERSION` moves to `0.1.1` so a tag
+  names the tree that carries the v0.2.2 re-pin, and `docs/releases/0.1.1.md` says what moved
+  (`.rules` at v0.2.2, the upstream profile, the per-gate coverage wording) and what did not (the
+  parser, the tolerance, the CSV columns, the pins, the gates). `master` advances from `develop` by a
+  pull request before the tag, so `v0.1.1` is cut from the branch it belongs to.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
