@@ -1,7 +1,7 @@
 {
   "url": "https://github.com/amesclar/ai-rules",
-  "ref": "v0.2.2",
-  "version": "0.2.2",
+  "ref": "v0.2.3",
+  "version": "0.2.3",
   "generator": "0.1.0",
   "core": [
     "01-git.md",
