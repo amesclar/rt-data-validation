@@ -11,6 +11,8 @@ relative link resolves.
   the tool's behaviour unchanged.
 - [Release 0.1.2](releases/0.1.2.md) — the zero-review branch protection and the
   pillow 13.0.0 and pytest 9.0.3 pins, with the tool's behaviour unchanged.
+- [Release 0.1.3](releases/0.1.3.md) — the rules re-pin to `ai-rules` v0.2.3, with the
+  tool's behaviour unchanged.
 
 The repository's front page, [README.md](../README.md), is the short version: what
 the tool is and how to run it. This directory carries the detail.
