@@ -13,6 +13,15 @@
   no longer warns about a hand-written profile and `rules.json` records `ref` v0.2.2. The v0.2.2 core
   also reaches the four gates through the same declared backend gate. The profile's packaged layout does
   not apply here, and no frontend gate is claimed: `check` reads only the gates this profile declares.
+- SCRUM-531 re-pins this copy to `ai-rules` v0.2.3. Its core and profile text is byte-identical
+  to v0.2.2, so the rendered targets change only in the generated header's ref: the vendored
+  profile, the four-gate reach and the packaged layout SCRUM-477 recorded are unchanged, and
+  `python3 scripts/rules.py sync v0.2.3` rewrites `.rules/upstream.json` with the same file hashes.
+  Upstream, v0.2.3 genericizes the README's sample `params` values and adds its "what this
+  repository does not hold" section: no tracker URL, credentials, token, deploy key or GitHub secret
+  lives in the rules, a copy authenticates to its own tracker and CI with what it already has, and a
+  required `rules check` is the enforcement rather than a credential. It also records the third
+  onboarding's friction. No rule text moved, so neither an override nor a local rule follows from it.
 - No target declares an `inventory`, so `.freebuff/rules.md` carries the rules with no workflow
   inventory, skill or hook section. Pointing one at a directory this repository lacks would be a
   defect; there is nothing to point at yet, so the omission is deliberate.
