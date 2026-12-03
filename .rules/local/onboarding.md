@@ -166,6 +166,13 @@
   parser, the tolerance, the CSV columns, the pins, the gates). `master` advances from `develop` by a
   pull request before the tag, so `v0.1.1` is cut from the branch it belongs to.
 
+- SCRUM-530 releases 0.1.2. Nothing in the tool changed: `VERSION` moves to 0.1.2 so a
+  tag names the tree that carries the zero-review protection (SCRUM-529) and the pillow
+  13.0.0 and pytest 9.0.3 pins (SCRUM-528), and `docs/releases/0.1.2.md` says what moved
+  and what did not (the parser, the tolerance, the CSV columns, the gates). `master`
+  advances from `develop` by a pull request before the tag, so `v0.1.2` is cut from the
+  branch it belongs to.
+
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
   `actions/checkout@v7` and `actions/setup-python@v7`, which declare Node 24; no input changed,
