@@ -6,8 +6,13 @@
   B4 retired the container whose Python 3.11 the ticket wanted to match, so it does not add a
   version matrix either. H1 still adds its own name to that string as its workflow lands, and H2
   quotes them verbatim.
-- `.rules/stack.md` is hand-written: `ai-rules` v0.1.0 ships no `python-cli` profile, so `sync` records
-  no profile and `check` warns about it. G1 proposes the profile upstream and I2 deletes this file.
+- SCRUM-477 re-pins this copy to `ai-rules` v0.2.2. The `python-cli` profile landed upstream
+  (SCRUM-459) and names both layouts: a packaged console script and this tree's single module with
+  the compiled `requirements*.txt` pins. `python3 scripts/rules.py sync v0.2.2` vendors the profile,
+  replaces the hand-written `.rules/stack.md` with it and rewrites `.rules/upstream.json`, so `check`
+  no longer warns about a hand-written profile and `rules.json` records `ref` v0.2.2. The v0.2.2 core
+  also reaches the four gates through the same declared backend gate. The profile's packaged layout does
+  not apply here, and no frontend gate is claimed: `check` reads only the gates this profile declares.
 - No target declares an `inventory`, so `.freebuff/rules.md` carries the rules with no workflow
   inventory, skill or hook section. Pointing one at a directory this repository lacks would be a
   defect; there is nothing to point at yet, so the omission is deliberate.
@@ -145,6 +150,12 @@
   generation; `VERSION` holds `0.1.0` and the console header prints it. `master` is advanced from
   `develop` by a pull request first, because it still held the superseded generation and a tag on it
   would have released that instead. The tag is `v0.1.0` on the `master` head.
+
+- SCRUM-508 releases 0.1.1. Nothing in the tool changed: `VERSION` moves to `0.1.1` so a tag
+  names the tree that carries the v0.2.2 re-pin, and `docs/releases/0.1.1.md` says what moved
+  (`.rules` at v0.2.2, the upstream profile, the per-gate coverage wording) and what did not (the
+  parser, the tolerance, the CSV columns, the pins, the gates). `master` advances from `develop` by a
+  pull request before the tag, so `v0.1.1` is cut from the branch it belongs to.
 
 - SCRUM-482 moves the workflow off the Node 20 runtime, which GitHub Actions retired on
   2026-09-23. Both actions in `rules check` now run their current majors,
