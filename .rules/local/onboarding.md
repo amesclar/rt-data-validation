@@ -132,11 +132,20 @@
   setup. Dependabot's first pull request arrives after the configuration is on the default branch;
   it cannot be forced from here.
 
-- SCRUM-475 protects the trunk. `develop` and `master` require a pull request, one approving review,
-  the exact checks the workflows report (`rules check` and `CodeQL Python`), and forbid force pushes
-  and deletions. The repository has one maintainer, so `enforce_admins` stays false: the owner's
-  admin role can still merge without a second reviewer, while a non-admin push and a failing check
-  are rejected. Read back from the branch-protection API after applying it.
+- SCRUM-475 protects the trunk. `develop` and `master` require a pull request, one approving review
+  (SCRUM-529 drops the count to zero), the exact checks the workflows report (`rules check` and
+  `CodeQL Python`), and forbid force pushes and deletions. The repository has one maintainer, so
+  `enforce_admins` stays false: the owner's admin role can still merge without a second reviewer,
+  while a non-admin push and a failing check are rejected. Read back from the branch-protection API
+  after applying it.
+
+- SCRUM-529 drops the second approval. Both protected branches keep the pull-request requirement,
+  the two required checks (`rules check` and `CodeQL Python`) and the force-push and deletion blocks,
+  but `required_approving_review_count` is 0: a pull request merges with its checks green and no
+  approving review, so the single maintainer no longer needs the administrator bypass the one-review
+  count forced. `enforce_admins` stays false and a failing check still rejects the merge. `master`
+  still carries the one-review wording until the next release advances it from `develop`. Read back
+  from the branch-protection API after applying it.
 
 - SCRUM-473 writes the front page. `README.md` says what the tool validates, names both log
   formats, installs from `requirements.txt`, shows `--dir logs` and the sample-pair command with
