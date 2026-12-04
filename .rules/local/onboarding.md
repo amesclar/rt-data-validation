@@ -224,3 +224,23 @@
   (the parser, the tolerance, the CSV columns, the pins, the gates). No dependency
   moved, so no deep-review line applies. `master` advances from `develop` by a pull request
   before the tag, so `v0.1.5` is cut from the branch it belongs to.
+
+- SCRUM-545 bumps python-dateutil to 4.0.0 (Dependabot PR #38, merged as 2814339 from
+  PR #40). The 4.0 major needs Python 3.11 or newer, drops its `six` dependency, which
+  stays a direct runtime pin, and replaces its bundled time-zone database with
+  `tzdata==2026.6`, so both compiled files gained that pin. The tool does not import
+  dateutil; matplotlib 3.11.2 does, so the suite and the PNG path were re-run with both
+  installed, and the drift test still recompiles each pair.
+
+- SCRUM-546 bumps pytest to 9.2.0 (Dependabot PR #39, merged as 0f68676 from PR #41).
+  Its removals (`-c` rejecting a missing or unloadable path, and keyword-only
+  `parametrize` arguments) do not touch this suite, which passes no `-c` option and no
+  positional `indirect`/`ids`/`scope`.
+
+- SCRUM-547 releases 0.1.6. Nothing in the tool changed: `VERSION` moves to 0.1.6 so a
+  tag names the tree that carries SCRUM-545 and SCRUM-546, and `docs/releases/0.1.6.md`
+  says what moved and what did not. Because the patch touches dependencies, the notes
+  carry the deep review: `Review: 2026-12-04 — clean`, with `pip-audit` clean, the
+  dependency queue empty, the docs links and sizes checked, every source file under the
+  ~400-line mark and coverage at its 96% baseline. `master` advances from `develop` by a
+  pull request before the tag, so `v0.1.6` is cut from the branch it belongs to.
