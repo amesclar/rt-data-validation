@@ -186,6 +186,36 @@ def test_label_alignment_mismatch(tmp_path):
     assert report["status"]["alignment"] is False
 
 
+def test_strict_exits_zero_on_the_passing_pair(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "rt_data_validation.py",
+            "--test",
+            str(PASSING_PAIR / "test.log"),
+            "--sut",
+            str(PASSING_PAIR / "sut.log"),
+            "--strict",
+        ],
+    )
+    main()
+    plt.close("all")
+
+
+def test_strict_exits_2_on_a_failing_pair(tmp_path, monkeypatch):
+    test_log, sut_log = write_pair(tmp_path, [])
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        ["rt_data_validation.py", "--test", test_log, "--sut", sut_log, "--strict"],
+    )
+    with pytest.raises(SystemExit) as excinfo:
+        main()
+    assert excinfo.value.code == 2
+    plt.close("all")
+
+
 def test_iteration_count_mismatch(tmp_path):
     test_log, sut_log = write_pair(tmp_path, [])
     report = run_validation(test_log, sut_log)

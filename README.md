@@ -37,11 +37,14 @@ Point the tool at a directory of log pairs, or at one pair:
 ```bash
 python3 rt_data_validation.py --dir logs
 python3 rt_data_validation.py --test tests/data/test_driver_sample.log --sut tests/data/sut_sample.log
+python3 rt_data_validation.py --test tests/data/passing/test.log --sut tests/data/passing/sut.log --strict
 ```
 
+Exit codes: `1` when no log pair is found, `2` under `--strict` when any run
+fails a check (no pair: `1`), and `0` otherwise.
+
 `--dir` pairs `TEST-<timestamp>.log` with `SUT-<timestamp>.log` (the default
-directory is `logs`). `--csv` changes the CSV name. The tool exits `0` when it
-validated at least one pair and `1` when it found none.
+directory is `logs`). `--csv` changes the CSV name.
 
 The sample pair in `tests/data/` is a truncated excerpt, so its report names the
 buzzers the excerpt does not carry; that is the tool doing its job, not a defect
