@@ -17,6 +17,8 @@ relative link resolves.
   deep review, with the tool's behaviour unchanged.
 - [Release 0.1.5](releases/0.1.5.md) — the rules renderer split into `scripts/ruleslib/`,
   with the tool's behaviour unchanged.
+- [Release 0.1.6](releases/0.1.6.md) — python-dateutil 4.0.0 with tzdata and pytest
+  9.2.0, with the deep review, and the tool's behaviour unchanged.
 
 The repository's front page, [README.md](../README.md), is the short version: what
 the tool is and how to run it. This directory carries the detail.
