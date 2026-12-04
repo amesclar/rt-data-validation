@@ -521,6 +521,15 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   other gate; the coverage floor moves to 96 in `.coveragerc` and `rules.json`, at the
   measured 96.17% baseline, and a test in `tests/test_pins.py` fails when the two disagree.
 
+- SCRUM-553 states and exercises the Python floor. `README.md` and
+  `docs/product-requirements.md` say Python 3.11 or newer, the floor python-dateutil
+  4.0.0 declares, and `rules check` grows an advisory `python 3.11` job that installs
+  the dev pins and runs the suite; branch protection still requires only the two checks.
+  A first version of that job ran 3.11 and failed at install: numpy 2.5.5 and contourpy
+  1.4.0 need 3.12, so the real floor is 3.12, which CI already runs. The job is gone;
+  `tests/test_pins.py` now reads each dev pin's `Requires-Python` and fails when README's
+  stated floor is not the newest one the pins declare.
+
 ---
 <!-- from .rules/local/trunk.md -->
 

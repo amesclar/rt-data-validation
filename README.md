@@ -17,6 +17,9 @@ drift as a table, a CSV and a chart.
 
 ## Install
 
+Python 3.12 or newer is required: numpy 2.5.5 and contourpy 1.4.0 declare that floor,
+and CI runs the suite on exactly that version.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

@@ -10,6 +10,11 @@ XML expectation format and the `test_data/*.xml` fixtures) is **not** part of th
 product; it survives only on `master` as a release snapshot. The current
 generation validates the two log formats below, line by line.
 
+## Runtime
+
+Python 3.12 or newer. numpy 2.5.5 and contourpy 1.4.0 declare that floor, and CI runs
+the suite on exactly that version; a test fails when this line and the pins disagree.
+
 ## Inputs
 
 A run is one **test plan log** (TEST) and one **timer log** (SUT), either passed
