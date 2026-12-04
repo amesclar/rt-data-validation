@@ -512,6 +512,10 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   ~400-line mark and coverage at its 96% baseline. `master` advances from `develop` by a
   pull request before the tag, so `v0.1.6` is cut from the branch it belongs to.
 
+- SCRUM-555 drops the `six` pin. Nothing imports it, matplotlib 3.11.2 does not
+  require it, and python-dateutil 4.0 no longer depends on it, so it leaves
+  `requirements.in` and both compiled files.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
