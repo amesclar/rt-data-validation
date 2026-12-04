@@ -248,3 +248,8 @@
 - SCRUM-555 drops the `six` pin. Nothing imports it, matplotlib 3.11.2 does not
   require it, and python-dateutil 4.0 no longer depends on it, so it leaves
   `requirements.in` and both compiled files.
+
+- SCRUM-550 puts the audit in the gate and ratchets the floor. `rules check` installs
+  `pip-audit` and audits `requirements-dev.txt`, so an advisory blocks a merge like any
+  other gate; the coverage floor moves to 96 in `.coveragerc` and `rules.json`, at the
+  measured 96.17% baseline, and a test in `tests/test_pins.py` fails when the two disagree.
