@@ -12,8 +12,8 @@ generation validates the two log formats below, line by line.
 
 ## Runtime
 
-Python 3.11 or newer. python-dateutil 4.0.0 declares that floor, nothing in the pins
-sets a lower one, and CI runs the suite on 3.12 with a second job on 3.11.
+Python 3.12 or newer. numpy 2.5.5 and contourpy 1.4.0 declare that floor, and CI runs
+the suite on exactly that version; a test fails when this line and the pins disagree.
 
 ## Inputs
 

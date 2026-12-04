@@ -17,8 +17,8 @@ drift as a table, a CSV and a chart.
 
 ## Install
 
-Python 3.11 or newer is required: python-dateutil 4.0.0 declares that floor, and CI
-runs the suite on 3.12.
+Python 3.12 or newer is required: numpy 2.5.5 and contourpy 1.4.0 declare that floor,
+and CI runs the suite on exactly that version.
 
 ```bash
 python3 -m venv .venv

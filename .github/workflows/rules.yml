@@ -38,18 +38,3 @@ jobs:
         run: ruff format --check .
       - name: Run the suite above the coverage floor
         run: pytest --cov
-
-  # The Python floor python-dateutil 4.0 declares. Advisory for now: branch
-  # protection still requires only `rules check` and `CodeQL Python` (SCRUM-553).
-  python-floor:
-    name: python 3.11
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.11"
-      - name: Install the toolchain pins
-        run: pip install -r requirements-dev.txt
-      - name: Run the suite on the floor
-        run: pytest --cov
