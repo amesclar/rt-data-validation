@@ -58,7 +58,7 @@ in the excerpt.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest --cov          # the 80 floor lives in .coveragerc
+pytest --cov          # the 96 floor lives in .coveragerc
 ruff check . && ruff format --check .
 ```
 
@@ -67,6 +67,8 @@ ruff check . && ruff format --check .
 - [docs/index.md](docs/index.md) — the documentation index.
 - [docs/product-requirements.md](docs/product-requirements.md) — inputs, outputs,
   the tolerance and the activation tables.
+- [references.md](references.md) — environment setup, the pinned files, the
+  Dependabot hand-off and the commands.
 - [walkthrough.md](walkthrough.md) — the changes recorded during development.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — branches, commits and required checks.
 

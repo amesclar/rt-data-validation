@@ -535,6 +535,11 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   `references.md` gains the hand-off the bot cannot do itself: it does not regenerate the
   pinned files or open a ticket, so its pull request is closed in favour of one that does.
 
+- SCRUM-552 tests the pages. `tests/test_docs.py` fails on a dead relative link, a page
+  past 200 lines, an activation table that no longer equals `EXPECTED_ACTIVATIONS`, a
+  README that stops linking `references.md`, or a stated coverage floor that disagrees
+  with `.coveragerc`; README gains the `references.md` link and the 96 floor.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
