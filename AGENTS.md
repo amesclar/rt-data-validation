@@ -530,6 +530,11 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   `tests/test_pins.py` now reads each dev pin's `Requires-Python` and fails when README's
   stated floor is not the newest one the pins declare.
 
+- SCRUM-557 groups Dependabot's bumps. `.github/dependabot.yml` opens one pull request
+  per stack (matplotlib-stack, dates, tests, toolchain) instead of one per package, and
+  `references.md` gains the hand-off the bot cannot do itself: it does not regenerate the
+  pinned files or open a ticket, so its pull request is closed in favour of one that does.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
