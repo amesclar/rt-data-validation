@@ -272,3 +272,8 @@
   past 200 lines, an activation table that no longer equals `EXPECTED_ACTIVATIONS`, a
   README that stops linking `references.md`, or a stated coverage floor that disagrees
   with `.coveragerc`; README gains the `references.md` link and the 96 floor.
+
+- SCRUM-554 pins a passing end-to-end pair. `tests/data/passing/{test,sut}.log` is a
+  complete 1min run at the table's exact times, and
+  `tests/test_validation.py::test_passing_fixture_pair_validates_end_to_end` fails if any
+  status flips or the drift record count drops, so the reference run cannot rot silently.

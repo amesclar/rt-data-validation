@@ -136,6 +136,24 @@ def test_buzzer_count_mismatch(tmp_path):
     assert report["status"]["buzzer"] is False
 
 
+PASSING_PAIR = Path(__file__).resolve().parent / "data" / "passing"
+
+
+def test_passing_fixture_pair_validates_end_to_end():
+    """The checked-in passing pair must pass every check, not just the count (SCRUM-554)."""
+    report = run_validation(
+        str(PASSING_PAIR / "test.log"), str(PASSING_PAIR / "sut.log")
+    )
+    assert report["status"] == {
+        "alignment": True,
+        "count": True,
+        "buzzer": True,
+        "duration": True,
+    }
+    assert report["errors"] == []
+    assert len(report["drift_records"]) == len(ONE_MIN_TABLE)
+
+
 def test_full_one_minute_cycle_passes(tmp_path):
     buzzers = [
         f"[2025-12-22 09:{sec // 60:02d}:{sec % 60:02d}. "
