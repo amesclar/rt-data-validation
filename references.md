@@ -61,6 +61,23 @@ pip-compile --quiet --upgrade --no-header --no-emit-index-url --no-emit-trusted-
 pytest tests/test_pins.py
 ```
 
+### Dependabot Hand-off
+
+Dependabot opens one pull request per group in `.github/dependabot.yml`
+(`matplotlib-stack`, `dates`, `tests`, `toolchain`) and one for the workflow actions
+(SCRUM-557). It does not regenerate the pinned files, open a ticket or run the gate,
+so each bot pull request is closed in favour of a ticket that does the work:
+
+1. Open a task ticket naming the bumps, and the advisory behind them if there is one.
+2. Branch `fix/SCRUM-<n>-<description>` from `develop`.
+3. Bump the pin in `requirements.in` or `requirements-dev.in` — never in the `.txt`
+   files, which are generated — or the action version in the workflow.
+4. Regenerate both pinned files with the commands above, then run the gate locally:
+   `python scripts/rules.py check`, `pip-audit -r requirements-dev.txt` and
+   `pytest --cov`.
+5. Open the ticket's pull request; once it is merged, close the bot's pull request
+   with a note pointing at the merge and delete its branch.
+
 ### Deactivate Virtual Environment
 
 ```bash
