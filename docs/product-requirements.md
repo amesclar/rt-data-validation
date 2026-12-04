@@ -10,6 +10,11 @@ XML expectation format and the `test_data/*.xml` fixtures) is **not** part of th
 product; it survives only on `master` as a release snapshot. The current
 generation validates the two log formats below, line by line.
 
+## Runtime
+
+Python 3.11 or newer. python-dateutil 4.0.0 declares that floor, nothing in the pins
+sets a lower one, and CI runs the suite on 3.12 with a second job on 3.11.
+
 ## Inputs
 
 A run is one **test plan log** (TEST) and one **timer log** (SUT), either passed

@@ -17,6 +17,9 @@ drift as a table, a CSV and a chart.
 
 ## Install
 
+Python 3.11 or newer is required: python-dateutil 4.0.0 declares that floor, and CI
+runs the suite on 3.12.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate

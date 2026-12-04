@@ -521,6 +521,11 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   other gate; the coverage floor moves to 96 in `.coveragerc` and `rules.json`, at the
   measured 96.17% baseline, and a test in `tests/test_pins.py` fails when the two disagree.
 
+- SCRUM-553 states and exercises the Python floor. `README.md` and
+  `docs/product-requirements.md` say Python 3.11 or newer, the floor python-dateutil
+  4.0.0 declares, and `rules check` grows an advisory `python 3.11` job that installs
+  the dev pins and runs the suite; branch protection still requires only the two checks.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
