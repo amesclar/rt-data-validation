@@ -287,3 +287,8 @@
   floor comparison, the root-relative labels, the placeholder substitution, the config
   and parameter validation, the target shorthand and the SKILL.md front matter, so a
   helper change fails there before it fails a render.
+
+- SCRUM-558 cuts 0.2.0: VERSION, `docs/releases/0.2.0.md` (the scorecard, the 3.12 floor
+  and the review line it earned) and its `docs/index.md` entry. README's floor line holds
+  96, the passing pair is the one `tests/data/passing/` pins, and the notes cover the
+  tests and the approvals since 0.1.6.
