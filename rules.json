@@ -8,7 +8,7 @@
     "trunk": "develop",
     "release_branch": "master",
     "required_checks": "rules check, CodeQL Python",
-    "backend_coverage": 80,
+    "backend_coverage": 96,
     "file_size": 400
   },
   "targets": [

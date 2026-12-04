@@ -25,6 +25,10 @@ jobs:
         run: python scripts/rules.py check
       - name: Check the compiled pins against their inputs
         run: pytest tests/test_pins.py
+      - name: Audit the compiled pins
+        run: |
+          python -m pip install --quiet pip-audit
+          python -m pip_audit -r requirements-dev.txt
       # D2 keeps the gates in this job rather than a second workflow: branch
       # protection binds to the single name `rules check`, so a separate job
       # could not gate a merge until H2 landed.
