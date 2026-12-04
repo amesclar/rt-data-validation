@@ -138,6 +138,35 @@ and `elapsed` second; they are the tables in the code (`EXPECTED_ACTIVATIONS`).
 
 ### 5min
 
+A five-minute sequence sounds only at the whole-minute marks.
+
+| seconds | long count | short count |
+| ------- | ---------- | ----------- |
+| 0 | 1 | 0 |
+| 60 | 1 | 0 |
+| 240 | 1 | 0 |
+| 300 | 1 | 0 |
+
+### 3min
+
+| seconds | long count | short count |
+| ------- | ---------- | ----------- |
+| 0 | 3 | 0 |
+| 60 | 2 | 0 |
+| 90 | 1 | 3 |
+| 120 | 1 | 0 |
+| 150 | 0 | 3 |
+| 160 | 0 | 2 |
+| 170 | 0 | 1 |
+| 175 | 0 | 1 |
+| 176 | 0 | 1 |
+| 177 | 0 | 1 |
+| 178 | 0 | 1 |
+| 179 | 0 | 1 |
+| 180 | 1 | 0 |
+
+### 5min
+
 | seconds | long count | short count |
 | ------- | ---------- | ----------- |
 | 0 | 1 | 0 |
