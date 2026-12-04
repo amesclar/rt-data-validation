@@ -17,6 +17,9 @@ drift as a table, a CSV and a chart.
 
 ## Install
 
+Python 3.12 or newer is required: numpy 2.5.5 and contourpy 1.4.0 declare that floor,
+and CI runs the suite on exactly that version.
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
@@ -34,11 +37,14 @@ Point the tool at a directory of log pairs, or at one pair:
 ```bash
 python3 rt_data_validation.py --dir logs
 python3 rt_data_validation.py --test tests/data/test_driver_sample.log --sut tests/data/sut_sample.log
+python3 rt_data_validation.py --test tests/data/passing/test.log --sut tests/data/passing/sut.log --strict
 ```
 
+Exit codes: `1` when no log pair is found, `2` under `--strict` when any run
+fails a check (no pair: `1`), and `0` otherwise.
+
 `--dir` pairs `TEST-<timestamp>.log` with `SUT-<timestamp>.log` (the default
-directory is `logs`). `--csv` changes the CSV name. The tool exits `0` when it
-validated at least one pair and `1` when it found none.
+directory is `logs`). `--csv` changes the CSV name.
 
 The sample pair in `tests/data/` is a truncated excerpt, so its report names the
 buzzers the excerpt does not carry; that is the tool doing its job, not a defect
@@ -55,7 +61,7 @@ in the excerpt.
 
 ```bash
 pip install -r requirements-dev.txt
-pytest --cov          # the 80 floor lives in .coveragerc
+pytest --cov          # the 96 floor lives in .coveragerc
 ruff check . && ruff format --check .
 ```
 
@@ -64,6 +70,8 @@ ruff check . && ruff format --check .
 - [docs/index.md](docs/index.md) — the documentation index.
 - [docs/product-requirements.md](docs/product-requirements.md) — inputs, outputs,
   the tolerance and the activation tables.
+- [references.md](references.md) — environment setup, the pinned files, the
+  Dependabot hand-off and the commands.
 - [walkthrough.md](walkthrough.md) — the changes recorded during development.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — branches, commits and required checks.
 

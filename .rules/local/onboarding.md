@@ -224,3 +224,71 @@
   (the parser, the tolerance, the CSV columns, the pins, the gates). No dependency
   moved, so no deep-review line applies. `master` advances from `develop` by a pull request
   before the tag, so `v0.1.5` is cut from the branch it belongs to.
+
+- SCRUM-545 bumps python-dateutil to 4.0.0 (Dependabot PR #38, merged as 2814339 from
+  PR #40). The 4.0 major needs Python 3.11 or newer, drops its `six` dependency, which
+  stays a direct runtime pin, and replaces its bundled time-zone database with
+  `tzdata==2026.6`, so both compiled files gained that pin. The tool does not import
+  dateutil; matplotlib 3.11.2 does, so the suite and the PNG path were re-run with both
+  installed, and the drift test still recompiles each pair.
+
+- SCRUM-546 bumps pytest to 9.2.0 (Dependabot PR #39, merged as 0f68676 from PR #41).
+  Its removals (`-c` rejecting a missing or unloadable path, and keyword-only
+  `parametrize` arguments) do not touch this suite, which passes no `-c` option and no
+  positional `indirect`/`ids`/`scope`.
+
+- SCRUM-547 releases 0.1.6. Nothing in the tool changed: `VERSION` moves to 0.1.6 so a
+  tag names the tree that carries SCRUM-545 and SCRUM-546, and `docs/releases/0.1.6.md`
+  says what moved and what did not. Because the patch touches dependencies, the notes
+  carry the deep review: `Review: 2026-12-04 — clean`, with `pip-audit` clean, the
+  dependency queue empty, the docs links and sizes checked, every source file under the
+  ~400-line mark and coverage at its 96% baseline. `master` advances from `develop` by a
+  pull request before the tag, so `v0.1.6` is cut from the branch it belongs to.
+
+- SCRUM-555 drops the `six` pin. Nothing imports it, matplotlib 3.11.2 does not
+  require it, and python-dateutil 4.0 no longer depends on it, so it leaves
+  `requirements.in` and both compiled files.
+
+- SCRUM-550 puts the audit in the gate and ratchets the floor. `rules check` installs
+  `pip-audit` and audits `requirements-dev.txt`, so an advisory blocks a merge like any
+  other gate; the coverage floor moves to 96 in `.coveragerc` and `rules.json`, at the
+  measured 96.17% baseline, and a test in `tests/test_pins.py` fails when the two disagree.
+
+- SCRUM-553 states and exercises the Python floor. `README.md` and
+  `docs/product-requirements.md` say Python 3.11 or newer, the floor python-dateutil
+  4.0.0 declares, and `rules check` grows an advisory `python 3.11` job that installs
+  the dev pins and runs the suite; branch protection still requires only the two checks.
+  A first version of that job ran 3.11 and failed at install: numpy 2.5.5 and contourpy
+  1.4.0 need 3.12, so the real floor is 3.12, which CI already runs. The job is gone;
+  `tests/test_pins.py` now reads each dev pin's `Requires-Python` and fails when README's
+  stated floor is not the newest one the pins declare.
+
+- SCRUM-557 groups Dependabot's bumps. `.github/dependabot.yml` opens one pull request
+  per stack (matplotlib-stack, dates, tests, toolchain) instead of one per package, and
+  `references.md` gains the hand-off the bot cannot do itself: it does not regenerate the
+  pinned files or open a ticket, so its pull request is closed in favour of one that does.
+
+- SCRUM-552 tests the pages. `tests/test_docs.py` fails on a dead relative link, a page
+  past 200 lines, an activation table that no longer equals `EXPECTED_ACTIVATIONS`, a
+  README that stops linking `references.md`, or a stated coverage floor that disagrees
+  with `.coveragerc`; README gains the `references.md` link and the 96 floor.
+
+- SCRUM-554 pins a passing end-to-end pair. `tests/data/passing/{test,sut}.log` is a
+  complete 1min run at the table's exact times, and
+  `tests/test_validation.py::test_passing_fixture_pair_validates_end_to_end` fails if any
+  status flips or the drift record count drops, so the reference run cannot rot silently.
+
+- SCRUM-551 adds `--strict`. `main()` counts a run as failed when any status is
+  not true or it reports an error, and `--strict` then exits 2 after the report and
+  the CSV are written; no log pair still exits 1. README states the codes and both
+  the passing and a failing pair are tested through `main()`.
+
+- SCRUM-556 tests the renderer's helpers. `tests/test_ruleslib.py` pins the version
+  floor comparison, the root-relative labels, the placeholder substitution, the config
+  and parameter validation, the target shorthand and the SKILL.md front matter, so a
+  helper change fails there before it fails a render.
+
+- SCRUM-558 cuts 0.2.0: VERSION, `docs/releases/0.2.0.md` (the scorecard, the 3.12 floor
+  and the review line it earned) and its `docs/index.md` entry. README's floor line holds
+  96, the passing pair is the one `tests/data/passing/` pins, and the notes cover the
+  tests and the approvals since 0.1.6.

@@ -4,5 +4,7 @@
 source = rt_data_validation
 
 [report]
-fail_under = 80
+# Ratcheted to the measured 96% baseline (SCRUM-550); raise it with the release
+# that lifts the baseline, never lower it without a linked ticket.
+fail_under = 96
 show_missing = true

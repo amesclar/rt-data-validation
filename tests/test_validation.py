@@ -136,6 +136,24 @@ def test_buzzer_count_mismatch(tmp_path):
     assert report["status"]["buzzer"] is False
 
 
+PASSING_PAIR = Path(__file__).resolve().parent / "data" / "passing"
+
+
+def test_passing_fixture_pair_validates_end_to_end():
+    """The checked-in passing pair must pass every check, not just the count (SCRUM-554)."""
+    report = run_validation(
+        str(PASSING_PAIR / "test.log"), str(PASSING_PAIR / "sut.log")
+    )
+    assert report["status"] == {
+        "alignment": True,
+        "count": True,
+        "buzzer": True,
+        "duration": True,
+    }
+    assert report["errors"] == []
+    assert len(report["drift_records"]) == len(ONE_MIN_TABLE)
+
+
 def test_full_one_minute_cycle_passes(tmp_path):
     buzzers = [
         f"[2025-12-22 09:{sec // 60:02d}:{sec % 60:02d}. "
@@ -166,6 +184,36 @@ def test_label_alignment_mismatch(tmp_path):
     )
     report = run_validation(test_log, sut_log)
     assert report["status"]["alignment"] is False
+
+
+def test_strict_exits_zero_on_the_passing_pair(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "rt_data_validation.py",
+            "--test",
+            str(PASSING_PAIR / "test.log"),
+            "--sut",
+            str(PASSING_PAIR / "sut.log"),
+            "--strict",
+        ],
+    )
+    main()
+    plt.close("all")
+
+
+def test_strict_exits_2_on_a_failing_pair(tmp_path, monkeypatch):
+    test_log, sut_log = write_pair(tmp_path, [])
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(
+        "sys.argv",
+        ["rt_data_validation.py", "--test", test_log, "--sut", sut_log, "--strict"],
+    )
+    with pytest.raises(SystemExit) as excinfo:
+        main()
+    assert excinfo.value.code == 2
+    plt.close("all")
 
 
 def test_iteration_count_mismatch(tmp_path):

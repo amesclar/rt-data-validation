@@ -20,5 +20,9 @@ relative link resolves.
 - [Release 0.1.6](releases/0.1.6.md) — python-dateutil 4.0.0 with tzdata and pytest
   9.2.0, with the deep review, and the tool's behaviour unchanged.
 
+- [Release 0.2.0](releases/0.2.0.md) — the follow-ups under the epic: the 96 floor
+  and the audit in the gate, the 3.12 floor proven against the pins, the tested pages
+  with the two fixes they found, the pinned passing pair, Dependabot groups, the
+  renderer tests and the unused six pin dropped.
 The repository's front page, [README.md](../README.md), is the short version: what
 the tool is and how to run it. This directory carries the detail.

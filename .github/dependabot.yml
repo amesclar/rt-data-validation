@@ -1,5 +1,7 @@
 # Dependabot for both pin files (pip scans every requirements*.txt in the
-# directory) and for the workflow actions (SCRUM-474).
+# directory) and for the workflow actions (SCRUM-474). The groups keep bumps that
+# move together in a single pull request (SCRUM-557); the hand-off such a pull
+# request still needs is described in `references.md`.
 version: 2
 updates:
   - package-ecosystem: "pip"
@@ -7,6 +9,34 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    groups:
+      # matplotlib and the stack it pins underneath it move together.
+      matplotlib-stack:
+        patterns:
+          - "matplotlib"
+          - "contourpy"
+          - "cycler"
+          - "fonttools"
+          - "kiwisolver"
+          - "numpy"
+          - "pillow"
+          - "pyparsing"
+      dates:
+        patterns:
+          - "python-dateutil"
+          - "tzdata"
+      tests:
+        patterns:
+          - "pytest"
+          - "pytest-cov"
+      toolchain:
+        patterns:
+          - "pip-tools"
+          - "build"
+          - "wheel"
+          - "pyproject-hooks"
+          - "packaging"
+          - "ruff"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

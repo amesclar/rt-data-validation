@@ -27,8 +27,10 @@ Two checks are required, by the names the workflows report:
 
 - **`rules check`**, the job in [`.github/workflows/rules.yml`](.github/workflows/rules.yml).
   It runs, in order: `python scripts/rules.py check`, the compiled-pin drift test,
-  `ruff check .`, `ruff format --check .` and the full `pytest --cov` suite above
-  the floor in `.coveragerc`.
+  `pip-audit -r requirements-dev.txt`, `ruff check .`, `ruff format --check .`
+  and the full `pytest --cov` suite above the floor in `.coveragerc` (96, the
+  measured baseline rounded down; `rules.json` carries the same number and a test
+  fails when the two drift apart).
 - **`CodeQL Python`**, the job in [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml),
   which scans the Python sources on every pull request and on `master`.
 

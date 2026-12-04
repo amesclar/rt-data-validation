@@ -1,0 +1,12 @@
+[2025-12-22 09:00:01. <testcase classname="StartEvent" whichtest="1min" elapsed="0" type="Start"/>
+[2025-12-22 09:00:01. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="0" type="Buzzer" longcount="1" shortcount="0"/>
+[2025-12-22 09:00:31. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="30" type="Buzzer" longcount="0" shortcount="3"/>
+[2025-12-22 09:00:41. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="40" type="Buzzer" longcount="0" shortcount="2"/>
+[2025-12-22 09:00:51. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="50" type="Buzzer" longcount="0" shortcount="1"/>
+[2025-12-22 09:00:56. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="55" type="Buzzer" longcount="0" shortcount="1"/>
+[2025-12-22 09:00:57. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="56" type="Buzzer" longcount="0" shortcount="1"/>
+[2025-12-22 09:00:58. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="57" type="Buzzer" longcount="0" shortcount="1"/>
+[2025-12-22 09:00:59. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="58" type="Buzzer" longcount="0" shortcount="1"/>
+[2025-12-22 09:01:00. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="59" type="Buzzer" longcount="0" shortcount="1"/>
+[2025-12-22 09:01:01. <testcase classname="BuzzerEvent" whichtest="1min" elapsed="60" type="Buzzer" longcount="1" shortcount="0"/>
+[2025-12-22 09:01:01. <testcase classname="EndEvent" whichtest="1min" elapsed="60" type="End"/>

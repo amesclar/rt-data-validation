@@ -331,6 +331,11 @@ def main():
     parser.add_argument(
         "--csv", default="drift_results.csv", help="CSV output filename"
     )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit 2 when any run fails a check, for use as a gate (SCRUM-551)",
+    )
     args = parser.parse_args()
 
     log_pairs = []
@@ -346,9 +351,12 @@ def main():
         sys.exit(1)
 
     all_drift_records = []
+    failed_runs = 0
 
     for ts, test_path, sut_path in log_pairs:
         results = run_validation(test_path, sut_path)
+        if not all(results["status"].values()) or results["errors"]:
+            failed_runs += 1
 
         # Console Summary
         print(f"\n{'=' * 60}")
@@ -393,6 +401,10 @@ def main():
             writer.writeheader()
             writer.writerows(all_drift_records)
         print(f"\n📄 Consolidated results exported to {args.csv}")
+
+    if args.strict and failed_runs:
+        print(f"\nStrict mode: {failed_runs} of {len(log_pairs)} run(s) failed.")
+        sys.exit(2)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,11 @@ XML expectation format and the `test_data/*.xml` fixtures) is **not** part of th
 product; it survives only on `master` as a release snapshot. The current
 generation validates the two log formats below, line by line.
 
+## Runtime
+
+Python 3.12 or newer. numpy 2.5.5 and contourpy 1.4.0 declare that floor, and CI runs
+the suite on exactly that version; a test fails when this line and the pins disagree.
+
 ## Inputs
 
 A run is one **test plan log** (TEST) and one **timer log** (SUT), either passed
@@ -112,6 +117,35 @@ and `elapsed` second; they are the tables in the code (`EXPECTED_ACTIVATIONS`).
 | 118 | 0 | 1 |
 | 119 | 0 | 1 |
 | 120 | 1 | 0 |
+
+### 3min
+
+| seconds | long count | short count |
+| ------- | ---------- | ----------- |
+| 0 | 3 | 0 |
+| 60 | 2 | 0 |
+| 90 | 1 | 3 |
+| 120 | 1 | 0 |
+| 150 | 0 | 3 |
+| 160 | 0 | 2 |
+| 170 | 0 | 1 |
+| 175 | 0 | 1 |
+| 176 | 0 | 1 |
+| 177 | 0 | 1 |
+| 178 | 0 | 1 |
+| 179 | 0 | 1 |
+| 180 | 1 | 0 |
+
+### 5min
+
+A five-minute sequence sounds only at the whole-minute marks.
+
+| seconds | long count | short count |
+| ------- | ---------- | ----------- |
+| 0 | 1 | 0 |
+| 60 | 1 | 0 |
+| 240 | 1 | 0 |
+| 300 | 1 | 0 |
 
 ### 3min
 
