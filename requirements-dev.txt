@@ -57,8 +57,6 @@ python-dateutil==4.0.0
     #   matplotlib
 ruff==0.17.6
     # via -r requirements-dev.in
-six==1.17.0
-    # via -r requirements.in
 tzdata==2026.6
     # via python-dateutil
 wheel==0.48.0
