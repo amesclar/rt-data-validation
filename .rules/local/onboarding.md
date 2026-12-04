@@ -277,3 +277,8 @@
   complete 1min run at the table's exact times, and
   `tests/test_validation.py::test_passing_fixture_pair_validates_end_to_end` fails if any
   status flips or the drift record count drops, so the reference run cannot rot silently.
+
+- SCRUM-551 adds `--strict`. `main()` counts a run as failed when any status is
+  not true or it reports an error, and `--strict` then exits 2 after the report and
+  the CSV are written; no log pair still exits 1. README states the codes and both
+  the passing and a failing pair are tested through `main()`.
