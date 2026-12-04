@@ -550,6 +550,11 @@ The Python suite is this profile's backend gate; its threshold is `backend_cover
   the CSV are written; no log pair still exits 1. README states the codes and both
   the passing and a failing pair are tested through `main()`.
 
+- SCRUM-556 tests the renderer's helpers. `tests/test_ruleslib.py` pins the version
+  floor comparison, the root-relative labels, the placeholder substitution, the config
+  and parameter validation, the target shorthand and the SKILL.md front matter, so a
+  helper change fails there before it fails a render.
+
 ---
 <!-- from .rules/local/trunk.md -->
 
