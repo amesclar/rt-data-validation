@@ -24,5 +24,9 @@ relative link resolves.
   and the audit in the gate, the 3.12 floor proven against the pins, the tested pages
   with the two fixes they found, the pinned passing pair, Dependabot groups, the
   renderer tests and the unused six pin dropped.
+
+- [Release 0.2.1](releases/0.2.1.md) — the shared Jira write path pinned from
+  `repo-tools`, its `tools.lock`, the `tools-pin` check and the ruff exclusion the
+  byte-identical copy needs, with the tool's behaviour unchanged.
 The repository's front page, [README.md](../README.md), is the short version: what
 the tool is and how to run it. This directory carries the detail.

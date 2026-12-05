@@ -1,0 +1,5 @@
+# This copy carried no ruff configuration, so ruff's defaults applied. The pinned `jira_agent` is a
+# byte-identical copy of `repo-tools`' file at its tag, and `.github/workflows/tools-pin.yml` fails when a
+# byte of it differs from the tag, so it is neither formatted nor linted here: a local reformat would break
+# the pin rather than fix anything (SCRUM-561). Everything else is still checked with ruff's defaults.
+extend-exclude = ["scripts/jira_agent.py"]
