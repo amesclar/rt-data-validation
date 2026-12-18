@@ -55,7 +55,7 @@ python-dateutil==4.0.0
     # via
     #   -r requirements.in
     #   matplotlib
-ruff==0.17.6
+ruff==0.17.7
     # via -r requirements-dev.in
 tzdata==2026.6
     # via python-dateutil
