@@ -1,5 +1,5 @@
 # Runtime inputs (SCRUM-464): requirements.txt is the compiled copy of this file.
 matplotlib==3.11.2
-numpy==2.5.5
+numpy==2.6.0
 pillow==13.0.0
 python-dateutil==4.0.0
